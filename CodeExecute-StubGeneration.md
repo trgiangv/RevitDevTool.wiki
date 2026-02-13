@@ -287,5 +287,5 @@ result = collector.where_passes_filter(filter)
 ---
 
 **See Also:**
-- [python-runtime.md](python-runtime.md) - Python.NET integration
-- [vs-pyrevit.md](vs-pyrevit.md) - Comparison with pyRevit (which has no stub generation)
+- [Python Runtime](CodeExecute-PythonRuntime.md) - Python.NET integration
+- [vs pyRevit](CodeExecute-VsPyRevit.md) - Comparison with pyRevit (which has no stub generation)

@@ -8,7 +8,7 @@ Practical examples demonstrating RevitDevTool's three core modules.
 
 ## 📊 Data Analysis
 
-### [Data Analysis with Polars](data-analysis.md)
+### [Data Analysis with Polars](Examples-DataAnalysis.md)
 Collect Revit data → Analyze with Polars → Visualize outliers
 
 **Script:** [`data_analysis_script.py`](../../source/RevitDevTool.Dashboard/commands/data_analysis_script.py)  
@@ -21,7 +21,7 @@ Collect Revit data → Analyze with Polars → Visualize outliers
 
 ## 📝 Logging & Formatting
 
-### [Logging & Syntax Highlighting](logging-format.md)
+### [Logging & Syntax Highlighting](Examples-LoggingFormat.md)
 Test log formatting, colors, and structured output
 
 **Script:** [`logging_format_script.py`](../../source/RevitDevTool.Dashboard/commands/logging_format_script.py)  
@@ -42,7 +42,7 @@ Stress test with 10,000+ messages
 
 ## 🎨 Visualization
 
-### [Curve Visualization](visualization-curves.md)
+### [Curve Visualization](Examples-VisualizationCurves.md)
 Pick edges and visualize curves in 3D
 
 **Script:** [`visualization_curve_script.py`](../../source/RevitDevTool.Dashboard/commands/visualization_curve_script.py)  
@@ -71,7 +71,7 @@ Display solids, faces, and bounding boxes
 
 ## 🚀 Advanced
 
-### [Dashboard with WebView2](dashboard.md)
+### [Dashboard with WebView2](Examples-Dashboard.md)
 Full-featured dashboard with web UI
 
 **Script:** [`dashboard_script.py`](../../source/RevitDevTool.Dashboard/commands/dashboard_script.py)  
@@ -111,6 +111,6 @@ trimesh 3D operations
 
 ## 📖 Documentation
 
-- **[CodeExecute](../CodeExecute/index.md)** - Script execution & dependencies
-- **[Logging](../Logging/index.md)** - Output & formatting
-- **[Visualization](../Visualization/index.md)** - 3D geometry display
+- **[CodeExecute](CodeExecute-Overview.md)** - Script execution & dependencies
+- **[Logging](Logging-Overview.md)** - Output & formatting
+- **[Visualization](Visualization-Overview.md)** - 3D geometry display

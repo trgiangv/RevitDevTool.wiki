@@ -615,7 +615,7 @@ print(df.groupby("Level").size())
 
 - See **[Dependency-Resolution](../../wiki/Dependency-Resolution)** for PEP 723 details
 - See **[Dashboard-Reference](../../wiki/Dashboard-Reference)** for modern UI patterns
-- See **[Data Analysis Example](../examples/data-analysis.md)** for working example
+- See **[Data Analysis Example](Examples-DataAnalysis.md)** for working example
 
 ---
 

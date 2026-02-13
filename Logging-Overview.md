@@ -9,7 +9,7 @@ This module provides a centralized logging system that captures all trace, conso
 ## 📚 Documentation
 
 ### Core Features
-- [Color Keywords](Color-Keywords.md) - Syntax highlighting keywords
+- [Color Keywords](Logging-ColorKeywords.md) - Syntax highlighting keywords
 - [File & UI Sinks](#-output-sinks) - External file logging and UI display
 - [Revit Enrichers](#-revit-enrichers) - Automatic Revit context enrichment
 - [Filter Keywords](#-filter-keywords) - Log level detection from message content  
@@ -17,8 +17,8 @@ This module provides a centralized logging system that captures all trace, conso
 - [WPF Trace](#-wpf-trace-support) - WPF binding error capture
 
 ### Integration
-- [Python Stack Traces](Python-Stack-Traces.md) - Python error formatting
-- [Geometry Visualization](../Visualization/Trace-Geometry.md) - 3D geometry display integration
+- [Python Stack Traces](Logging-PythonStackTraces.md) - Python error formatting
+- [Geometry Visualization](Visualization-TraceGeometry.md) - 3D geometry display integration
 
 ---
 
@@ -105,14 +105,14 @@ Automatically add Revit context to every log entry:
 - Intercepts geometry objects in log messages
 - Displays in 3D view via DirectContext3D
 - Supports: Points, Curves, Faces, Solids, Meshes, BoundingBoxXYZ
-- See: [Trace Geometry](../Visualization/Trace-Geometry.md)
+- See: [Trace Geometry](Visualization-TraceGeometry.md)
 
 ### 6. Python Stack Traces
 - Beautiful Python error formatting
 - Syntax-highlighted tracebacks
 - File/line number clickable links
 - Configurable stack trace depth
-- See: [Python Stack Traces](Python-Stack-Traces.md)
+- See: [Python Stack Traces](Logging-PythonStackTraces.md)
 
 ### 7. WPF Trace Support
 - Capture WPF binding errors and trace output
@@ -135,7 +135,7 @@ Automatic syntax highlighting for common patterns:
 | **Strings** | Yellow | `"text"`, `'value'` |
 | **JSON Keys** | Purple | `"name":`, `"id":` |
 
-See: [Complete Color Keywords List](Color-Keywords.md)
+See: [Complete Color Keywords List](Logging-ColorKeywords.md)
 
 ---
 
@@ -441,9 +441,9 @@ For developers extending the logging system:
 
 ## 📖 Related Modules
 
-- [CodeExecute Module](../CodeExecute/index.md) - Code execution framework
-- [Visualization Module](../Visualization/index.md) - Geometry display
-- [Home](../Home.md) - Main documentation hub
+- [CodeExecute Module](CodeExecute-Overview.md) - Code execution framework
+- [Visualization Module](Visualization-Overview.md) - Geometry display
+- [Home](Home.md) - Main documentation hub
 
 ---
 

@@ -223,4 +223,4 @@ analyze_walls(selected_walls)
 ## Related Topics
 
 - **[Visualization Overview](Visualization-Overview.md)** - Main visualization documentation
-- **[Geometry Types](Visualization-Geometry-Types.md)** - Detailed geometry processing
+- **[Geometry Types](Visualization-GeometryTypes.md)** - Detailed geometry processing

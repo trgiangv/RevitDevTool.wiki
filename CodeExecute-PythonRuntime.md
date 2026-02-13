@@ -549,6 +549,6 @@ Two packages need incompatible versions:
 
 ## See Also
 
-- **[vs-pyrevit.md](vs-pyrevit.md)** - Comparison with pyRevit
-- **[stub-generation.md](stub-generation.md)** - IDE autocomplete setup
-- **[dotnet-runtime.md](dotnet-runtime.md)** - C# execution mechanism
+- **[vs pyRevit](CodeExecute-VsPyRevit.md)** - Comparison with pyRevit
+- **[Stub Generation](CodeExecute-StubGeneration.md)** - IDE autocomplete setup
+- **[.NET Runtime](CodeExecute-DotNetRuntime.md)** - C# execution mechanism

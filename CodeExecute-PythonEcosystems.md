@@ -603,7 +603,6 @@ print(df.groupby("Level").size())
 
 ## See Also
 
-- [vs-pyrevit.md](vs-pyrevit.md) - pyRevit detailed comparison
-- [vs-revitaddinmanager.md](vs-revitaddinmanager.md) - Add-in development comparison
-- [47-uv-resolver.md](47-uv-resolver.md) - Automatic dependency resolution
-- [python-runtime.md](python-runtime.md) - Python execution mechanics
+- [vs pyRevit](CodeExecute-VsPyRevit.md) - pyRevit detailed comparison
+- [vs RevitAddinManager](CodeExecute-VsRevitAddinManager.md) - Add-in development comparison
+- [Python Runtime](CodeExecute-PythonRuntime.md) - Python execution mechanics

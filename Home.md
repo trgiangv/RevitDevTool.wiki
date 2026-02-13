@@ -26,7 +26,7 @@
 
 RevitDevTool consists of three modules working together to provide a complete development environment within Revit:
 
-### 🐍 [CodeExecute](CodeExecute/index.md)
+### 🐍 [CodeExecute](CodeExecute-Overview.md)
 **Multi-language code execution framework**
 
 - Execute Python 3.13 scripts with CPython + PythonNet3
@@ -37,11 +37,11 @@ RevitDevTool consists of three modules working together to provide a complete de
 
 **Use when:** You need to run custom scripts or commands in Revit with automatic dependency installation.
 
-**Learn more:** [CodeExecute Overview](CodeExecute/index.md) • [Python Runtime](CodeExecute/python-runtime.md)
+**Learn more:** [CodeExecute Overview](CodeExecute-Overview.md) • [Python Runtime](CodeExecute-PythonRuntime.md)
 
 ---
 
-### 📊 [Logging](Logging/index.md)
+### 📊 [Logging](Logging-Overview.md)
 **Unified logging infrastructure**
 
 - Multi-sink output (UI RichTextBox + File logging)
@@ -54,11 +54,11 @@ RevitDevTool consists of three modules working together to provide a complete de
 
 **Use when:** You need structured logging with visual feedback and geometry visualization.
 
-**Learn more:** [Logging Overview](Logging/index.md) • [Color Keywords](Logging/Color-Keywords.md)
+**Learn more:** [Logging Overview](Logging-Overview.md) • [Color Keywords](Logging-ColorKeywords.md)
 
 ---
 
-### 🎨 [Visualization](Visualization/index.md)
+### 🎨 [Visualization](Visualization-Overview.md)
 **Real-time 3D geometry rendering**
 
 - DirectContext3D transient rendering (no model elements)
@@ -69,7 +69,7 @@ RevitDevTool consists of three modules working together to provide a complete de
 
 **Use when:** You need to visualize geometry without creating model elements.
 
-**Learn more:** [Visualization Overview](Visualization/index.md) • [Geometry Types](Visualization/Geometry-Types.md)
+**Learn more:** [Visualization Overview](Visualization-Overview.md) • [Geometry Types](Visualization-GeometryTypes.md)
 
 ---
 
@@ -140,11 +140,11 @@ print("Analysis complete ✓")
 4. **Visualization** renders curves in 3D via DirectContext3D
 5. User sees both text output and visual output
 
-**More examples:** [`examples/`](examples/index.md)
-- [Data Analysis](examples/data-analysis.md) - Collect → analyze → visualize
-- [Curve Visualization](examples/visualization-curves.md) - Pick & display curves
-- [Logging Format](examples/logging-format.md) - Syntax highlighting tests
-- [Dashboard](examples/dashboard.md) - WebView2 dashboard with charts
+**More examples:** [Examples Overview](Examples-Overview.md)
+- [Data Analysis](Examples-DataAnalysis.md) - Collect → analyze → visualize
+- [Curve Visualization](Examples-VisualizationCurves.md) - Pick & display curves
+- [Logging Format](Examples-LoggingFormat.md) - Syntax highlighting tests
+- [Dashboard](Examples-Dashboard.md) - WebView2 dashboard with charts
 
 ---
 
@@ -152,31 +152,31 @@ print("Analysis complete ✓")
 
 | I want to... | Go to... |
 |-------------|----------|
-| Execute a Python script | [CodeExecute Overview](CodeExecute/index.md) |
-| Auto-install dependencies | [Python Runtime](CodeExecute/python-runtime.md) |
-| Compare Python options | [Python Ecosystems](CodeExecute/python-ecosystems.md) |
-| See trace output with colors | [Logging Overview](Logging/index.md) |
-| Visualize geometry in 3D | [Visualization Overview](Visualization/index.md) |
-| Format JSON output | [Logging Overview](Logging/index.md#pretty-json-output) |
-| Use Python stack traces | [Python Stack Traces](Logging/Python-Stack-Traces.md) |
-| Generate type stubs | [Stub Generation](CodeExecute/stub-generation.md) |
-| Understand hot reload | [.NET Runtime](CodeExecute/dotnet-runtime.md) |
-| Compare vs pyRevit | [vs pyRevit](CodeExecute/vs-pyrevit.md) |
-| Compare vs RevitAddinManager | [vs RevitAddinManager](CodeExecute/vs-revitaddinmanager.md) |
+| Execute a Python script | [CodeExecute Overview](CodeExecute-Overview.md) |
+| Auto-install dependencies | [Python Runtime](CodeExecute-PythonRuntime.md) |
+| Compare Python options | [Python Ecosystems](CodeExecute-PythonEcosystems.md) |
+| See trace output with colors | [Logging Overview](Logging-Overview.md) |
+| Visualize geometry in 3D | [Visualization Overview](Visualization-Overview.md) |
+| Format JSON output | [Logging Overview](Logging-Overview.md#pretty-json-output) |
+| Use Python stack traces | [Python Stack Traces](Logging-PythonStackTraces.md) |
+| Generate type stubs | [Stub Generation](CodeExecute-StubGeneration.md) |
+| Understand hot reload | [.NET Runtime](CodeExecute-DotNetRuntime.md) |
+| Compare vs pyRevit | [vs pyRevit](CodeExecute-VsPyRevit.md) |
+| Compare vs RevitAddinManager | [vs RevitAddinManager](CodeExecute-VsRevitAddinManager.md) |
 
 ---
 
 ## 📚 Documentation Pages
 
 ### Module Documentation
-- **[CodeExecute](CodeExecute/index.md)** - Python & .NET execution
-- **[Logging](Logging/index.md)** - Logging system
-- **[Visualization](Visualization/index.md)** - Geometry visualization
+- **[CodeExecute](CodeExecute-Overview.md)** - Python & .NET execution
+- **[Logging](Logging-Overview.md)** - Logging system
+- **[Visualization](Visualization-Overview.md)** - Geometry visualization
 
 ### Comparisons
-- **[vs pyRevit](CodeExecute/vs-pyrevit.md)** - Python execution comparison
-- **[vs RevitAddinManager](CodeExecute/vs-revitaddinmanager.md)** - Add-in development comparison
-- **[Python Ecosystems](CodeExecute/python-ecosystems.md)** - IronPython vs CPython vs PythonNet3
+- **[vs pyRevit](CodeExecute-VsPyRevit.md)** - Python execution comparison
+- **[vs RevitAddinManager](CodeExecute-VsRevitAddinManager.md)** - Add-in development comparison
+- **[Python Ecosystems](CodeExecute-PythonEcosystems.md)** - IronPython vs CPython vs PythonNet3
 
 ### Reference
 

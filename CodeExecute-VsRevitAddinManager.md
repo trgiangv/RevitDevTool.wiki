@@ -134,6 +134,6 @@ Edit code → Save → Hot reload → Test
 
 ## See Also
 
-- [dotnet-runtime.md](dotnet-runtime.md) - How hot reload works
-- [python-runtime.md](python-runtime.md) - Auto dependency resolution
-- [vs-pyrevit.md](vs-pyrevit.md) - Python execution comparison
+- [.NET Runtime](CodeExecute-DotNetRuntime.md) - How hot reload works
+- [Python Runtime](CodeExecute-PythonRuntime.md) - Auto dependency resolution
+- [vs pyRevit](CodeExecute-VsPyRevit.md) - Python execution comparison

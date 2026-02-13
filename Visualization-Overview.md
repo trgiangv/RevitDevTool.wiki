@@ -9,10 +9,10 @@ Display Revit geometry (curves, faces, solids, meshes, points, bounding boxes) d
 ## 📚 Documentation
 
 ### User Guides
-- [Geometry Types](Geometry-Types.md) - Supported geometry types
+- [Geometry Types](Visualization-GeometryTypes.md) - Supported geometry types
 
 ### Integration
-- [Trace Geometry](Trace-Geometry.md) - Integration with logging system
+- [Trace Geometry](Visualization-TraceGeometry.md) - Integration with logging system
 
 ---
 
@@ -97,7 +97,7 @@ TraceGeometry.Show(line);
 - **XYZ** - Individual points
 - **BoundingBoxXYZ** - Bounding boxes
 
-See: [Complete Geometry Types Reference](Geometry-Types.md)
+See: [Complete Geometry Types Reference](Visualization-GeometryTypes.md)
 
 ---
 
@@ -243,9 +243,9 @@ For developers extending the visualization system:
 
 ## 📖 Related Modules
 
-- [Logging Module](../Logging.md) - Trace capture and output
-- [CodeExecute Module](../CodeExecute.md) - Code execution framework
-- [Home](../Home.md) - Main documentation hub
+- [Logging Module](Logging-Overview.md) - Trace capture and output
+- [CodeExecute Module](CodeExecute-Overview.md) - Code execution framework
+- [Home](Home.md) - Main documentation hub
 
 ---
 
