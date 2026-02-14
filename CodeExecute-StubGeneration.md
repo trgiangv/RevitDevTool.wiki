@@ -197,13 +197,15 @@ Stubs are generated during build and included in the project, enabling:
 
 ### VSCode/Cursor IDE Configuration
 
-RevitDevTool stores generated stubs in `%APPDATA%\RevitDevTool\{Version}\Stubs`. Configure your IDE to recognize them.
+RevitDevTool **default output path** for generated stubs is `%APPDATA%\RevitDevTool\{RevitVersion}\Stubs`. 
+
+**⚠️ Important:** If you choose a custom output path during stub generation, update the paths below accordingly.
 
 #### Method 1: Global Stubs (Recommended)
 
 Point to AppData location - stubs work across all projects:
 
-**`.vscode/settings.json`:**
+**`.vscode/settings.json`:** ([example configuration](https://github.com/trgiangv/RevitDevTool/blob/develop/.vscode/settings.json))
 ```json
 {
     "python.autoComplete.extraPaths": [
@@ -218,6 +220,8 @@ Point to AppData location - stubs work across all projects:
     ]
 }
 ```
+
+**Note:** Replace `2025` with your Revit version (2024, 2026, etc.)
 
 **Benefits:**
 - ✅ Stubs available in all projects without copying
@@ -267,11 +271,14 @@ For Cursor, Basedpyright, or other Pylance alternatives, configure all:
 ### Instant Apply Workflow
 
 1. **Generate in Revit:** Click "Generate Stubs" button in RevitDevTool UI
-2. **Stubs written to:** `%APPDATA%\RevitDevTool\{Version}\Stubs`
-3. **IDE picks up:** Restart language server (Ctrl+Shift+P → "Reload Window") or restart IDE
-4. **Autocomplete ready:** Type `from Autodesk.Revit import DB` and see instant IntelliSense
+2. **Stubs written to:** 
+   - **Default:** `%APPDATA%\RevitDevTool\{RevitVersion}\Stubs`
+   - **Custom:** If you selected a different output path, stubs go there instead
+3. **Update IDE configuration:** If using custom path, edit `.vscode/settings.json` to point to your chosen location
+4. **IDE picks up:** Restart language server (Ctrl+Shift+P → "Reload Window") or restart IDE
+5. **Autocomplete ready:** Type `from Autodesk.Revit import DB` and see instant IntelliSense
 
-**No manual copying required** - IDE reads directly from AppData location.
+**No manual copying required** - IDE reads directly from configured location.
 
 ### Verifying Configuration
 
