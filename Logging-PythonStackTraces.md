@@ -1,344 +1,580 @@
 # Python Stack Traces
 
-**Enhanced error formatting and stack traces for Python and IronPython scripts**
+**Enhanced error formatting and stack traces for Python scripts in RevitDevTool**
 
-When Python errors occur in your Revit scripts, RevitDevTool automatically captures and displays full, formatted stack traces directly in the trace log panel - no more digging through pyRevit console or missing error details.
+RevitDevTool provides a Python helper module (`trace.py`) that captures and displays Python call stack information directly in the trace log panel, making debugging Python scripts much easier.
 
 ---
 
 ## What It Does
 
-### 📸 Full Stack Traces
-Automatically captures complete Python exception stack traces with:
-- File names and line numbers
-- Function/method names
-- Code context around the error
-- Exception type and message
+### 📸 Full Call Stack Traces
+The `trace()` helper captures:
+- File names and paths
+- Function/method names  
+- Complete call stack from your code
+- Works with IronPython 2.7, IronPython 3.4, and CPython 3.x
 
 ### 🔍 Pretty Formatting
-Stack traces are formatted in an easy-to-read style similar to Python's native traceback:
+Stack traces appear in readable format:
 
 ```
-Traceback (most recent call last):
-  File "wall_analysis.py", line 23, in process_walls
-    height = wall.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM).AsDouble()
-AttributeError: 'NoneType' object has no attribute 'AsDouble'
+Processing element
+Traceback (Last call first):
+  File "C:\Scripts\wall_analysis.py", in process_walls
+  File "C:\Scripts\wall_analysis.py", in analyze_project
+  File "C:\Scripts\wall_analysis.py", in <module>
 ```
 
 ### 🎨 Color-Coded Output
-- Error messages appear in **red**
+- Messages appear with appropriate color based on keywords
 - Stack frames in readable formatting
-- Exception types highlighted
+- Respects depth settings (configurable in UI)
 
 ---
 
-## How It Works
+## How to Use
 
-Stack traces are **automatically enabled** for all Python scripts run through:
-- pyRevit buttons
-- IronPython scripts
-- Python console commands
-- RevitPythonShell
+### 1. Copy the Helper Module
 
-**No configuration needed** - just write your Python code normally!
+Copy `trace.py` from RevitDevTool source to your script folder:
 
----
+**Source:** `source/RevitDevTool/Logging/Python/trace.py`
 
-## Examples
-
-### Basic Python Script Error
+### 2. Import in Your Script
 
 ```python
-from Autodesk.Revit.DB import FilteredElementCollector, BuiltInCategory
+# If trace.py is in the same folder as your script:
+from trace import trace
 
-# Intentional error - walls is None
-walls = None
-count = len(walls)  # This will throw AttributeError
-
-Trace.WriteLine(f"Found {count} walls")
+# If you've installed it as a package:
+from revit_dev_tool.trace import trace
 ```
 
-**Output in Trace Log:**
-
-```
-[ERROR] Traceback (most recent call last):
-  File "<pyRevit command>", line 7, in <module>
-    count = len(walls)
-TypeError: object of type 'NoneType' has no length
-```
-
-### Exception with Stack Trace
+### 3. Use Instead of print()
 
 ```python
-from System.Diagnostics import Trace
+from trace import trace
+
+def process_walls(doc):
+    trace("Starting wall analysis")  # Will show call stack
+    
+    walls = FilteredElementCollector(doc)\
+        .OfCategory(BuiltInCategory.OST_Walls)\
+        .WhereElementIsNotElementType()
+    
+    trace(f"Found {walls.GetElementCount()} walls")
+    
+    for wall in walls:
+        height = get_wall_height(wall)
+        trace(f"Wall {wall.Id}: {height} ft")
 
 def get_wall_height(wall):
     param = wall.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM)
-    return param.AsDouble()  # Error if param is None
+    if param:
+        return param.AsDouble()
+    return 0.0
 
-def process_walls(doc):
-    collector = FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Walls)
-    for wall in collector:
-        height = get_wall_height(wall)  # May throw error
-        Trace.WriteLine(f"Wall {wall.Id}: {height}")
-
-# Run the script
+# Run
 process_walls(__revit__.ActiveUIDocument.Document)
 ```
 
-**Output in Trace Log (if error occurs):**
+**Output in RevitDevTool:**
 
 ```
-[ERROR] Traceback (most recent call last):
-  File "wall_script.py", line 14, in <module>
-    process_walls(__revit__.ActiveUIDocument.Document)
-  File "wall_script.py", line 9, in process_walls
-    height = get_wall_height(wall)
-  File "wall_script.py", line 4, in get_wall_height
-    return param.AsDouble()
-AttributeError: 'NoneType' object has no attribute 'AsDouble'
+Starting wall analysis
+Traceback (Last call first):
+  File "wall_script.py", in process_walls
+  File "wall_script.py", in <module>
+
+Found 156 walls
+Traceback (Last call first):
+  File "wall_script.py", in process_walls
+  File "wall_script.py", in <module>
+
+Wall 12345: 10.5 ft
+Traceback (Last call first):
+  File "wall_script.py", in process_walls
+  File "wall_script.py", in <module>
 ```
 
 ---
 
-## Usage in pyRevit
+## Complete Example
 
-### Standard pyRevit Script
+### pyRevit Script with trace.py
 
 ```python
 """Wall Height Analyzer
-Analyzes wall heights in the current view
+Analyzes wall heights with detailed tracing
 """
 __title__ = 'Wall Heights'
 __author__ = 'Your Name'
 
-import clr
-# For Revit 2025+ (.NET 8):
-clr.AddReference("System.Diagnostics.TraceSource")
-# For Revit 2024 and earlier (.NET Framework):
-# clr.AddReference("System")
-
-from pyrevit import revit, DB
-from System.Diagnostics import Trace
+from pyrevit import revit, DB, forms
+# Import the trace helper (copy trace.py to your scripts folder first)
+from trace import trace
 
 def analyze_walls():
+    trace("[INFO] Starting wall analysis")
+    
     doc = revit.doc
     walls = DB.FilteredElementCollector(doc, doc.ActiveView.Id)\
               .OfCategory(DB.BuiltInCategory.OST_Walls)\
               .WhereElementIsNotElementType()
     
-    Trace.WriteLine("[INFO] Starting wall analysis")
+    wall_count = walls.GetElementCount()
+    trace(f"[INFO] Found {wall_count} walls in current view")
     
+    results = []
     for wall in walls:
         try:
-            height_param = wall.get_Parameter(DB.BuiltInParameter.WALL_USER_HEIGHT_PARAM)
-            if height_param:
-                height = height_param.AsDouble()
-                Trace.WriteLine(f"Wall {wall.Id}: {height} ft")
-            else:
-                Trace.WriteLine(f"[WARN] Wall {wall.Id} has no height parameter")
+            height = get_wall_height(wall)
+            results.append((wall.Id, height))
+            trace(f"Wall {wall.Id}: {height:.2f} ft")
         except Exception as ex:
-            # This error will automatically show full stack trace
-            Trace.WriteLine(f"[ERROR] Failed to process wall {wall.Id}")
-            raise  # Re-raise to show stack trace
+            trace(f"[ERROR] Failed to process wall {wall.Id}: {ex}")
+    
+    trace(f"[INFO] Analysis complete: {len(results)} walls processed")
+    return results
+
+def get_wall_height(wall):
+    """Get wall height parameter value"""
+    trace(f"[DEBUG] Getting height for wall {wall.Id}")
+    
+    param = wall.get_Parameter(DB.BuiltInParameter.WALL_USER_HEIGHT_PARAM)
+    if not param:
+        trace(f"[WARN] Wall {wall.Id} has no height parameter")
+        return 0.0
+    
+    return param.AsDouble()
 
 # Run analysis
-analyze_walls()
+if __name__ == '__main__':
+    results = analyze_walls()
+    forms.alert(f"Analyzed {len(results)} walls", title="Complete")
 ```
 
-If an error occurs, you'll see:
-1. Your custom error message with wall ID
-2. Complete stack trace showing:
-   - Which wall caused the problem
-   - Exact line number in your script
-   - Full exception details
+**Each `trace()` call will show:**
+1. Your message (with color based on [INFO]/[ERROR]/[WARN] keywords)  
+2. Call stack showing which function called it
+3. File paths and line numbers (when available)
+
+---
+
+## How trace.py Works Internally
+
+The helper module:
+
+1. **Captures Stack** - Uses Python's `traceback.extract_stack()` to get call information
+2. **Formats Frames** - Converts stack frames to readable format
+3. **Calls PyTrace** - Sends message + stack string to `PyTrace.Write()` in RevitDevTool
+4. **Respects Settings** - PyTrace filters based on your Stack Trace Depth setting
+
+### Compatibility
+
+The helper works with:
+- ✅ **IronPython 2.7** (pyRevit default)
+- ✅ **IronPython 3.4** (pyRevit 3)  
+- ✅ **CPython 3.x** (PythonNet3 in RevitDevTool)
+
+### Fallback Behavior
+
+If RevitDevTool is not installed, `trace()` falls back to `System.Diagnostics.Trace` (without stack traces).
+
+---
+
+## Advanced Usage
+
+### Conditional Tracing
+
+```python
+from trace import trace
+
+DEBUG = True  # Set to False in production
+
+def process_element(element):
+    if DEBUG:
+        trace(f"[DEBUG] Processing element {element.Id}")
+    
+    # Your processing logic here
+    result = do_work(element)
+    
+    if DEBUG:
+        trace(f"[DEBUG] Result: {result}")
+    
+    return result
+```
+
+### Tracing with Context Managers
+
+```python
+from trace import trace
+
+class TracedOperation:
+    def __init__(self, operation_name):
+        self.name = operation_name
+    
+    def __enter__(self):
+        trace(f"[INFO] Starting: {self.name}")
+        return self
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type:
+            trace(f"[ERROR] Failed: {self.name} - {exc_val}")
+        else:
+            trace(f"[INFO] Completed: {self.name}")
+        return False
+
+# Usage
+with TracedOperation("Wall Analysis"):
+    analyze_walls(doc)
+```
+
+### Tracing in Class Methods
+
+```python
+from trace import trace
+
+class WallAnalyzer:
+    def __init__(self, doc):
+        self.doc = doc
+        trace("[INFO] WallAnalyzer initialized")
+    
+    def analyze(self):
+        trace("[INFO] Starting analysis")
+        walls = self._collect_walls()
+        results = self._process_walls(walls)
+        trace(f"[INFO] Analysis complete: {len(results)} results")
+        return results
+    
+    def _collect_walls(self):
+        trace("[DEBUG] Collecting walls")
+        # Collection logic
+        return walls
+    
+    def _process_walls(self, walls):
+        trace(f"[DEBUG] Processing {len(walls)} walls")
+        # Processing logic
+        return results
+```
+
+---
+
+## Settings Configuration
+
+Stack trace behavior can be configured in RevitDevTool Settings:
+
+### Include Stack Trace
+- **Enabled** (default): Shows call stack with each `trace()` call
+- **Disabled**: Only shows the message (like regular print)
+
+### Stack Trace Depth  
+- **Default**: 10 frames
+- **Range**: 1-50 frames
+- Controls how many stack frames are displayed
+
+**Access**: RevitDevTool Panel → ⚙️ Settings → Logging Tab
 
 ---
 
 ## Common Scenarios
 
-### 1. Null Reference Errors
+### 1. Debugging Nested Functions
 
 ```python
-# Error: Missing parameter
-param = element.LookupParameter("CustomParam")
-value = param.AsString()  # Throws if param is None
+from trace import trace
+
+def level_3():
+    trace("[DEBUG] In level_3")
+    return "result"
+
+def level_2():
+    trace("[DEBUG] In level_2")
+    return level_3()
+
+def level_1():
+    trace("[DEBUG] In level_1")
+    return level_2()
+
+# Call
+result = level_1()
 ```
 
-**Stack Trace Shows:**
-- Exact line where `param.AsString()` was called
-- The calling function
-- Element ID if logged before error
+**Output shows complete call chain:**
+```
+[DEBUG] In level_1
+Traceback (Last call first):
+  File "script.py", in level_1
+  File "script.py", in <module>
 
-### 2. Type Errors
+[DEBUG] In level_2  
+Traceback (Last call first):
+  File "script.py", in level_2
+  File "script.py", in level_1
+  File "script.py", in <module>
 
-```python
-# Error: Wrong type
-wall_height = "10.5"
-calculated = wall_height + 5  # Can't add string + int
+[DEBUG] In level_3
+Traceback (Last call first):
+  File "script.py", in level_3
+  File "script.py", in level_2
+  File "script.py", in level_1
+  File "script.py", in <module>
 ```
 
-**Stack Trace Shows:**
-- Line with the type mismatch
-- Variable types involved
-
-### 3. API Errors
+### 2. Tracing Element Processing
 
 ```python
-# Error: Invalid API call
-transaction = DB.Transaction(doc, "Test")
-doc.Regenerate()  # Error: Document is not modifiable outside transaction
+from trace import trace
+
+def process_elements(elements):
+    trace(f"[INFO] Processing {len(elements)} elements")
+    
+    for i, element in enumerate(elements):
+        if i % 100 == 0:
+            trace(f"[INFO] Progress: {i}/{len(elements)}")
+        
+        try:
+            do_something(element)
+        except Exception as ex:
+            trace(f"[ERROR] Element {element.Id} failed: {ex}")
+            # Stack trace shows which element caused the error
 ```
 
-**Stack Trace Shows:**
-- The API call that failed
-- Context showing transaction scope
-
----
-
-## Integration with Console Output
-
-### pyRevit/RevitPythonShell/Dynamo
-
-Use Trace methods as shown above.
-
-### RevitDevTool Python Scripts
-
-RevitDevTool automatically captures `print()` output:
+### 3. Tracing API Calls
 
 ```python
-def risky_operation():
-    print("[INFO] Starting risky operation...")  # Automatically captured
+from trace import trace
+
+def get_parameter_value(element, param_name):
+    trace(f"[DEBUG] Getting '{param_name}' from element {element.Id}")
+    
+    param = element.LookupParameter(param_name)
+    if not param:
+        trace(f"[WARN] Parameter '{param_name}' not found")
+        return None
     
     try:
-        result = perform_calculation()
-        print(f"[INFO] Operation succeeded: {result}")
+        value = param.AsString() or param.AsValueString()
+        trace(f"[DEBUG] Value: {value}")
+        return value
     except Exception as ex:
-        print(f"[ERROR] Operation failed: {ex}")
-        # Full stack trace automatically captured
-
-risky_operation()
+        trace(f"[ERROR] Failed to get value: {ex}")
+        return None
 ```
-
-In RevitDevTool, `print()` output and stack traces appear in the same trace log panel with proper formatting and color coding.
 
 ---
 
-## Comparison with pyRevit Output Window
+## Comparison: trace() vs print() vs Trace.WriteLine()
 
-| Feature | pyRevit Output | RevitDevTool Trace Log |
-|---------|----------------|------------------------|
-| Stack traces | Yes | Yes (enhanced) |
-| Color coding | Basic | Full (with keywords) |
-| Log levels | Manual | Automatic detection |
-| File export | No | Yes (.log, .json) |
-| .NET Trace support | No | Yes |
-| Console redirection | Partial | Full |
-| Geometry visualization | No | Yes |
+| Method | Stack Trace | Color Coding | Settings Aware | Compatibility |
+|--------|-------------|--------------|----------------|---------------|
+| `trace()` | ✅ Yes | ✅ Yes | ✅ Yes | RevitDevTool only |
+| `print()` | ❌ No | ✅ Yes | ❌ No | All environments |
+| `Trace.WriteLine()` | ❌ No | ✅ Yes | ❌ No | .NET environments |
+
+**Recommendation**: Use `trace()` in RevitDevTool for best debugging experience, fall back to `print()` for compatibility.
+
+---
+
+## Installation Notes
+
+### Where to Get trace.py
+
+The helper module is included in RevitDevTool source:
+
+**Path**: `source/RevitDevTool/Logging/Python/trace.py`
+
+**Installation Options:**
+
+1. **Copy to Script Folder** (Simplest)
+   ```
+   YourScripts/
+   ├── trace.py          # Copy here
+   └── your_script.py    # Your script
+   ```
+
+2. **Install as Package** (For multiple scripts)
+   ```
+   C:\RevitScripts\
+   ├── revit_dev_tool/
+   │   ├── __init__.py
+   │   └── trace.py
+   └── my_scripts/
+       └── script_1.py
+       └── script_2.py
+   ```
+   
+   Then in your scripts:
+   ```python
+   from revit_dev_tool.trace import trace
+   ```
+
+3. **Add to sys.path** (Dynamic)
+   ```python
+   import sys
+   sys.path.insert(0, r'C:\path\to\RevitDevTool\source\RevitDevTool\Logging\Python')
+   from trace import trace
+   ```
+
+---
+
+## pyRevit Integration
+
+### Using trace() with pyRevit
+
+The `trace()` function works seamlessly with pyRevit scripts:
+
+```python
+"""Element Counter with Tracing
+"""
+__title__ = 'Count Elements'
+
+from pyrevit import revit, DB
+from trace import trace  # Assumes trace.py is in same folder
+
+trace("[INFO] Starting element counter")
+
+doc = revit.doc
+categories = [
+    DB.BuiltInCategory.OST_Walls,
+    DB.BuiltInCategory.OST_Doors,
+    DB.BuiltInCategory.OST_Windows
+]
+
+for cat in categories:
+    collector = DB.FilteredElementCollector(doc)\
+        .OfCategory(cat)\
+        .WhereElementIsNotElementType()
+    
+    count = collector.GetElementCount()
+    trace(f"[INFO] {cat}: {count} elements")
+
+trace("[INFO] Counting complete")
+```
+
+### pyRevit Output Window
+
+When using `trace()`:
+- Messages appear in both RevitDevTool panel AND pyRevit output window
+- Stack traces only appear in RevitDevTool (pyRevit shows just the message)
+- Best of both worlds for debugging
+
+---
+
+## Comparison with Other Tools
+
+| Feature | RevitDevTool trace() | pyRevit output.print() | Dynamo print() |
+|---------|---------------------|------------------------|----------------|
+| Call stack traces | ✅ Yes | ❌ No | ❌ No |
+| Color coding | ✅ Auto | ⚠️ Manual | ❌ No |
+| Configurable depth | ✅ Yes | N/A | N/A |
+| File export | ✅ Yes | ❌ No | ❌ No |
+| Geometry viz | ✅ Yes | ❌ No | ⚠️ Limited |
+| CPython support | ✅ Yes | ❌ No | ❌ No |
 
 ---
 
 ## Best Practices
 
-### 1. Add Context Before Operations
+### 1. Use Descriptive Messages
 
 ```python
-Trace.WriteLine(f"[INFO] Processing element {element.Id}")
-try:
-    process_element(element)
-except Exception:
-    # Stack trace will show which element.Id failed
-    raise
+# ❌ Bad
+trace("Processing")
+trace("Done")
+
+# ✅ Good  
+trace("[INFO] Processing walls in current view")
+trace("[INFO] Wall processing completed successfully")
 ```
 
-### 2. Use Try-Except for Critical Operations
+### 2. Include Context in Error Messages
 
 ```python
+# ✅ Good - Shows which element failed
 for element in elements:
     try:
         process_element(element)
     except Exception as ex:
-        Trace.WriteLine(f"[ERROR] Failed for element {element.Id}")
-        # Don't re-raise - continue with next element
+        trace(f"[ERROR] Element {element.Id} ({element.Category.Name}): {ex}")
 ```
 
-### 3. Log Progress for Long Operations
+### 3. Use Log Levels Consistently
 
 ```python
-Trace.WriteLine(f"[INFO] Processing {len(elements)} elements")
+trace("[DEBUG] Detailed diagnostic info")
+trace("[INFO] Important milestones")
+trace("[WARN] Potential issues")
+trace("[ERROR] Actual errors")
+```
 
+### 4. Limit Tracing in Loops
+
+```python
+# ✅ Good - Log every 100 items
 for i, element in enumerate(elements):
     if i % 100 == 0:
-        Trace.WriteLine(f"[INFO] Processed {i}/{len(elements)} elements")
-    
+        trace(f"[INFO] Progress: {i}/{len(elements)}")
     process_element(element)
-
-Trace.WriteLine("[INFO] Processing completed")
 ```
 
 ---
 
 ## Troubleshooting
 
-### Stack Traces Not Showing
+### "Cannot import trace"
 
-**Problem**: Python errors don't show detailed stack traces
+**Problem**: `ImportError: No module named trace`
 
 **Solutions**:
-1. Check that RevitDevTool trace panel is open
-2. Ensure log level is set to "Information" or lower
-3. Verify logger is enabled (not paused)
+1. Verify trace.py is in the same folder as your script
+2. Check the import statement matches your folder structure
+3. Add the folder to sys.path before importing
 
-### Missing Line Numbers
+### Stack Traces Not Showing
 
-**Problem**: Stack trace shows `<pyRevit command>` instead of file name
+**Problem**: trace() works but no stack traces appear
 
-**Cause**: This is normal for pyRevit scripts run from button commands
+**Solutions**:
+1. Open RevitDevTool trace panel
+2. Check Settings → Logging → "Include Stack Trace" is enabled
+3. Verify you're using the trace() function, not print()
 
-**Solution**: Save your script as a .py file and reference it:
+### Stack Traces Too Deep
 
-```python
-# In pyRevit button script
-import sys
-sys.path.append(r'C:\MyScripts')
+**Problem**: Too many stack frames clutter the output
 
-import my_script
-my_script.run()  # Stack trace will show my_script.py with line numbers
-```
+**Solution**: Reduce Stack Trace Depth in Settings → Logging → Stack Trace Depth (default: 10)
 
-### Performance with Many Errors
+### Performance Concerns
 
-**Problem**: Logging many errors slows down script
+**Problem**: Excessive tracing slows down script
 
-**Solution**: Limit error logging in loops:
-
-```python
-error_count = 0
-MAX_ERRORS = 10
-
-for element in elements:
-    try:
-        process_element(element)
-    except Exception as ex:
-        error_count += 1
-        if error_count <= MAX_ERRORS:
-            Trace.WriteLine(f"[ERROR] Failed for {element.Id}: {ex}")
-        elif error_count == MAX_ERRORS + 1:
-            Trace.WriteLine("[WARN] Too many errors, suppressing further error logs")
-```
+**Solutions**:
+1. Reduce trace frequency in loops
+2. Use conditional tracing (if DEBUG:)
+3. Disable stack traces for production runs
 
 ---
 
-## Related Topics
+## Related Documentation
 
-- [Logging Overview](Logging-Overview.md) - Main logging documentation
-- [Color Keywords](Logging-ColorKeywords.md) - Automatic log level detection
-- [Examples](Examples-Overview.md) - More Python script examples
+- [Logging Overview](Logging-Overview.md) - General logging features
+- [Color Keywords](Logging-ColorKeywords.md) - Automatic log level detection  
+- [Python Runtime](https://github.com/trgiangv/RevitDevTool/wiki/CodeExecute-PythonRuntime) - Python integration details
+
+---
+
+## Source Code
+
+**Module**: [`trace.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool/Logging/Python/trace.py)  
+**Bridge**: [`PyTrace.cs`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool/Logging/Python/PyTrace.cs)
 
 ---
 
 ## Example Scripts
 
-See demo scripts in the repository:
-- [logging_format_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py) - Python logging examples
-- [demo_basic_pandas.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/demo_basic_pandas.py) - Real-world script with error handling
+Demo scripts using trace():
+- [logging_format_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py) - Logging examples
+- [data_analysis_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py) - Real-world usage
