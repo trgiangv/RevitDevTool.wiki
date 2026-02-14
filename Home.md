@@ -218,7 +218,7 @@ RevitDevTool works with multiple programming languages:
 
 ## 📦 Installation
 
-1. **Download** the latest release from [GitHub Releases](https://github.com/YOUR_USERNAME/RevitDevTool/releases)
+1. **Download** the latest release from [GitHub Releases](https://github.com/trgiangv/RevitDevTool/releases)
 2. **Run** the MSI installer
 3. **Launch** Revit (2022-2026)
 4. **Open** the RevitDevTool panel from External Tools ribbon
@@ -227,9 +227,9 @@ RevitDevTool works with multiple programming languages:
 
 ## 🔗 Links
 
-- **Main Repository:** [RevitDevTool](https://github.com/YOUR_USERNAME/RevitDevTool)
-- **Issues:** [Report bugs or request features](https://github.com/YOUR_USERNAME/RevitDevTool/issues)
-- **Discussions:** [Ask questions](https://github.com/YOUR_USERNAME/RevitDevTool/discussions)
+- **Main Repository:** [RevitDevTool](https://github.com/trgiangv/RevitDevTool)
+- **Issues:** [Report bugs or request features](https://github.com/trgiangv/RevitDevTool/issues)
+- **Discussions:** [Ask questions](https://github.com/trgiangv/RevitDevTool/discussions)
 
 ---
 
