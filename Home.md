@@ -236,7 +236,3 @@ RevitDevTool works with multiple programming languages:
 ## 📜 License
 
 MIT License - See [LICENSE](../RevitDevTool/LICENSE) in main repository.
-
----
-
-_Last updated: 2026-02-13_

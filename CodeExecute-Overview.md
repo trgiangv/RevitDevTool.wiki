@@ -360,9 +360,3 @@ docs/CodeExecute/
 │  └─ pep440_versions.md
 └─ api/                               (Future: API reference)
 ```
-
----
-
-**Last Updated:** February 13, 2026  
-**Python Version:** CPython 3.x (via Python.NET)  
-**Revit Versions:** 2022-2026

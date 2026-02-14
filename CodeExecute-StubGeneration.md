@@ -205,7 +205,7 @@ RevitDevTool **default output path** for generated stubs is `%APPDATA%\RevitDevT
 
 Point to AppData location - stubs work across all projects:
 
-**`.vscode/settings.json`:** ([example configuration](https://github.com/trgiangv/RevitDevTool/blob/develop/.vscode/settings.json))
+**`.vscode/settings.json`:** ([example configuration](https://github.com/trgiangv/RevitDevTool/blob/master/.vscode/settings.json))
 ```json
 {
     "python.autoComplete.extraPaths": [
