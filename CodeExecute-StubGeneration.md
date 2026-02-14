@@ -195,42 +195,102 @@ Stubs are generated during build and included in the project, enabling:
 
 ## Configuration & IDE Setup
 
-### VSCode Configuration
+### VSCode/Cursor IDE Configuration
 
-Configure type stub paths in `.vscode/settings.json`:
+RevitDevTool stores generated stubs in `%APPDATA%\RevitDevTool\{Version}\Stubs`. Configure your IDE to recognize them.
+
+#### Method 1: Global Stubs (Recommended)
+
+Point to AppData location - stubs work across all projects:
+
+**`.vscode/settings.json`:**
+```json
+{
+    "python.autoComplete.extraPaths": [
+        "~/AppData/Roaming/RevitDevTool/2025/Stubs",
+        "~/AppData/Roaming/pyRevit-Master/pyrevitlib",
+        "~/AppData/Roaming/pyRevit-Master/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "~/AppData/Roaming/RevitDevTool/2025/Stubs",
+        "~/AppData/Roaming/pyRevit-Master/pyrevitlib",
+        "~/AppData/Roaming/pyRevit-Master/site-packages"
+    ]
+}
+```
+
+**Benefits:**
+- ✅ Stubs available in all projects without copying
+- ✅ Update once (generate in RevitDevTool), all projects get new stubs
+- ✅ Works with pyRevit libraries side-by-side
+- ✅ No workspace-specific paths to maintain
+
+#### Method 2: Workspace-Relative Stubs
+
+Copy stubs to project folder for portable projects:
 
 ```json
 {
     "python.analysis.extraPaths": [
-        "${workspaceFolder}/stubs/Revit2024",
         "${workspaceFolder}/stubs/Revit2025"
     ],
     "python.analysis.stubPath": "${workspaceFolder}/stubs"
 }
 ```
 
-**Note:** Uses **relative paths** so project works on any machine without editing paths.
+**When to use:**
+- Project shared across teams
+- Different machines need identical structure
+- No external dependencies preferred
+
+#### Multiple Language Servers Support
+
+For Cursor, Basedpyright, or other Pylance alternatives, configure all:
+
+```json
+{
+    "python.analysis.extraPaths": [
+        "~/AppData/Roaming/RevitDevTool/2025/Stubs"
+    ],
+    "cursorpyright.analysis.extraPaths": [
+        "~/AppData/Roaming/RevitDevTool/2025/Stubs"
+    ],
+    "basedpyright.analysis.extraPaths": [
+        "~/AppData/Roaming/RevitDevTool/2025/Stubs"
+    ],
+    "basedpyright.importStrategy": "useBundled"
+}
+```
+
+**Note:** `~` expands to user home directory (`C:\Users\{username}`)
 
 ### Instant Apply Workflow
 
 1. **Generate in Revit:** Click "Generate Stubs" button in RevitDevTool UI
-2. **Instant apply:** IDE immediately picks up new stubs (no manual copy needed)
-3. **Multiple versions:** Generate for Revit 2024, 2025, etc. - all versions get stubs automatically
-4. **No manual copy:** Stubs go directly to project `stubs/` folder, IDE sees them immediately via `extraPaths` configuration
+2. **Stubs written to:** `%APPDATA%\RevitDevTool\{Version}\Stubs`
+3. **IDE picks up:** Restart language server (Ctrl+Shift+P → "Reload Window") or restart IDE
+4. **Autocomplete ready:** Type `from Autodesk.Revit import DB` and see instant IntelliSense
 
-**Traditional approach (manual):**
-```bash
-# Old way: Manual copy for each Revit version
-copy stubs_2024 to project
-copy stubs_2025 to project
-# Update IDE settings manually
+**No manual copying required** - IDE reads directly from AppData location.
+
+### Verifying Configuration
+
+Test stub integration is working:
+
+```python
+from Autodesk.Revit import DB
+
+# Type this and press Ctrl+Space:
+collector = DB.FilteredElementCollector(doc).
+#                                            ↑ cursor here
+# Should show: OfClass, OfCategory, WherePasses, ToElements, etc.
 ```
 
-**RevitDevTool approach (automatic):**
-```bash
-# Click "Generate" in UI
-# Done - IDE immediately has autocomplete
-```
+If autocomplete doesn't work:
+1. Check `extraPaths` points to correct directory
+2. Verify stubs exist: `%APPDATA%\RevitDevTool\2025\Stubs\Autodesk\Revit\DB\__init__.pyi`
+3. Restart IDE or reload language server
+4. Check Output panel → Python Language Server for errors
 
 ---
 
