@@ -2,6 +2,8 @@
 
 RevitDevTool executes .NET assemblies directly in the Revit process using in-memory hot reload for fast iteration cycles.
 
+![Code Execute Hot Reload](images/RevitDevTool_CodeExecuteHotReload.gif)
+
 ---
 
 ## The Problem: Add-in Development Cycle

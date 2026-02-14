@@ -2,6 +2,8 @@
 
 **Comprehensive developer toolkit for Autodesk Revit (2022-2026) with code execution, visualization, and logging capabilities.**
 
+![RevitDevTool Ribbon](images/RevitDevTool_Ribbon.png)
+
 ---
 
 ## ⚡ Quick Start
@@ -19,6 +21,14 @@
 ```
 
 **💡 Tip:** Use `AD` shortcut for rapid iteration during development!
+
+---
+
+## ⚙️ Settings
+
+Access RevitDevTool settings from the dockable panel to configure themes, logging, visualization, and code execution behavior:
+
+![General Settings](images/RevitDevTool_GeneralSettings.png)
 
 ---
 
@@ -74,6 +84,8 @@ RevitDevTool consists of three modules working together to provide a complete de
 ---
 
 ## 🔄 How Modules Work Together
+
+![Dockable Panel](images/RevitDevTool_Dockpanel.png)
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -144,7 +156,7 @@ print("Analysis complete ✓")
 - [Data Analysis](Examples-DataAnalysis.md) - Collect → analyze → visualize
 - [Curve Visualization](Examples-VisualizationCurves.md) - Pick & display curves
 - [Logging Format](Examples-LoggingFormat.md) - Syntax highlighting tests
-- [Dashboard](Examples-Dashboard.md) - WebView2 dashboard with charts
+- [Python Dashboard](Examples-Dashboard.md) - WebView2 dashboard with charts (PythonDemo)
 
 ---
 
@@ -199,6 +211,8 @@ RevitDevTool works with multiple programming languages:
 - **C#** - Full support through .NET Trace API
 - **IronPython** - Legacy support for pyRevit/RevitPythonShell scripts
 - **Any .NET Language** - F#, VB.NET, etc.
+
+![Theme Aware](images/RevitDevTool_ThemeAware.png)
 
 ---
 

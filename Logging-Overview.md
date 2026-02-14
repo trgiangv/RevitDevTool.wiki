@@ -1,452 +1,235 @@
-# Logging Module
+# Logging Module Overview
 
-**Unified logging infrastructure with multi-sink output, Revit enrichers, and geometry visualization integration.**
+**Real-time trace logging with color-coded output directly in Revit**
 
-This module provides a centralized logging system that captures all trace, console, and debug output with real-time syntax highlighting, geometry interception, file logging, and flexible output sinks.
+![Monitor Logging](images/RevitDevTool_MonitorLogging.gif)
 
----
-
-## 📚 Documentation
-
-### Core Features
-- [Color Keywords](Logging-ColorKeywords.md) - Syntax highlighting keywords
-- [File & UI Sinks](#-output-sinks) - External file logging and UI display
-- [Revit Enrichers](#-revit-enrichers) - Automatic Revit context enrichment
-- [Filter Keywords](#-filter-keywords) - Log level detection from message content  
-- [Pretty JSON](#-pretty-json-output) - Automatic JSON formatting
-- [WPF Trace](#-wpf-trace-support) - WPF binding error capture
-
-### Integration
-- [Python Stack Traces](Logging-PythonStackTraces.md) - Python error formatting
-- [Geometry Visualization](Visualization-TraceGeometry.md) - 3D geometry display integration
+The Logging module captures all trace output from your Revit applications and displays it in a color-coded, real-time log panel - similar to Visual Studio's output window but integrated directly into Revit.
 
 ---
 
-## ⚡ Quick Start
+## What It Does
+
+### 📊 Real-Time Trace Logging
+Watch all `Trace.TraceInformation()`, `Trace.TraceWarning()`, and `Trace.TraceError()` calls appear instantly with color-coded severity levels.
+
+![Stack Trace Demo](images/RevitDevTool_StackTrace.gif)
+
+### 📁 External File Logging
+Export logs to plain text (.log) or JSON (.json) for persistent storage, auditing, or AI-assisted development workflows.
+
+![File Logging](images/RevitDevTool_FileLogging.gif)
+
+### 🚀 Auto-Open Floating Window
+The trace window automatically opens when events occur and no document is open, helping catch startup issues and initialization problems.
+
+![Auto Floating](images/RevitDevTool_AutoFloating.gif)
+
+---
+
+## Getting Started
+
+### 1. Open Trace Panel
+Click the **"Trace Panel"** button in Revit's External Tools ribbon to show/hide the dockable panel.
+
+### 2. Enable Logging
+Open the Trace Log panel and ensure the logger is **enabled** (toggle Start/Stop Listener if needed).
+
+### 3. Configure Log Level
+Select your desired minimum log level (Debug, Information, Warning, Error, Fatal).
+
+### 4. Start Logging
+Use Trace methods in your code - output appears instantly in the panel.
+
+---
+
+## Basic Usage
 
 ### C# Logging
 
-See [RevitDevTool.Test/Log.cs](../../source/RevitDevTool.Test/Log.cs):
-
 ```csharp
 using System.Diagnostics;
 
-// Simple trace logging
-Trace.TraceInformation("Operation started");
-Trace.TraceWarning("File not found, using default");
-Trace.TraceError("Connection failed");
+// Information logging
+Trace.TraceInformation("Application started successfully");
+Trace.TraceInformation("Processed {0} items in {1}ms", items.Count, stopwatch.ElapsedMilliseconds);
 
-// Appears in RevitDevTool Trace panel with color coding
+// Warning logging  
+Trace.TraceWarning("Element not found, using default values");
+
+// Error logging
+Trace.TraceError("Failed to process element: " + exception.Message);
+Trace.TraceError("Error processing element {0}: {1}", element.Id, exception.Message);
+
+// Debug logging
+Debug.WriteLine("Debug information: " + debugInfo);
+
+// Console output (automatically captured)
+Console.WriteLine("This will appear in the trace log");
 ```
 
-**More examples:**
-- [Log.cs](../../source/RevitDevTool.Test/Log.cs) - Comprehensive logging tests (batch, formatting, keywords)
+### Python/IronPython Logging
 
-### Python Integration
-
-See [logging_format_script.py](../../source/RevitDevTool.Dashboard/commands/logging_format_script.py):
+**For pyRevit/RevitPythonShell/Dynamo:**
 
 ```python
-# Python logging uses print() - automatically redirected to Trace panel
+import clr
+# For Revit 2025+ (.NET 8):
+clr.AddReference("System.Diagnostics.TraceSource")
+clr.AddReference("System.Console")
 
-# Simple logging
-print("Processing walls...")
-print("Analysis complete ✓")
-print("WARNING: Some elements skipped")
-print("ERROR: Failed to load configuration")
+from System.Diagnostics import Trace
+from System import Console
 
-# Geometry visualization - print geometry objects directly
-from Autodesk.Revit.DB import Line, XYZ
-line = Line.CreateBound(XYZ.Zero, XYZ(10, 0, 0))
-print(line)  # Geometry appears in 3D view
+# Use Trace methods
+Trace.TraceInformation("Python script executed")
+Trace.TraceWarning("Warning from Python")
+Trace.TraceError("Error in Python script")
+
+# Console output is also captured
+Console.WriteLine("Direct console output from Python")
 ```
 
-**More examples:**
-- [logging_batch_script.py](../../source/RevitDevTool.Dashboard/commands/logging_batch_script.py) - Batch logging performance tests
-- [logging_format_script.py](../../source/RevitDevTool.Dashboard/commands/logging_format_script.py) - Log formatting and syntax highlighting
+**For RevitDevTool Python scripts:**
 
----
+```python
+# RevitDevTool automatically captures print() output
+print("[INFO] Script started")
+print("Processing elements...")
+print("[WARN] Element not found")
+print("[ERROR] Processing failed")
 
-## 🎨 Features
-
-### 1. Real-Time Capture
-- Captures `System.Diagnostics.Trace` output
-- Intercepts `Console.WriteLine()`
-- Python `print()` integration
-- WPF binding error capture
-- Custom trace listeners
-
-### 2. Output Sinks
-- **UI Sink**: RichTextBox with syntax highlighting
-- **File Sink**: JSON or plain text formats
-- **External File Only Mode**: Log directly to file without UI overhead
-- Configurable rolling intervals (Infinite, Year, Month, Day, Hour, Minute)
-- Auto-clean old log files
-- Process ID in filenames for multi-instance scenarios
-
-### 3. Revit Enrichers
-Automatically add Revit context to every log entry:
-- **RevitVersion**: Revit version number (e.g., "2024")
-- **RevitBuild**: Build number (e.g., "20240101_0000")
-- **RevitUserName**: Current Revit user name
-- **RevitLanguage**: Revit UI language (e.g., "ENU", "CHT")
-- **RevitDocumentTitle**: Active document title
-- **RevitDocumentPathName**: Active document file path
-- **RevitDocumentModelPath**: Active document model path
-
-### 4. Syntax Highlighting
-- Automatic keyword detection
-- Theme-aware colors (dark/light mode)
-- JSON pretty-printing
-- Custom color schemes
-- Filter keywords for log level detection
-
-### 5. Geometry Visualization
-- Intercepts geometry objects in log messages
-- Displays in 3D view via DirectContext3D
-- Supports: Points, Curves, Faces, Solids, Meshes, BoundingBoxXYZ
-- See: [Trace Geometry](Visualization-TraceGeometry.md)
-
-### 6. Python Stack Traces
-- Beautiful Python error formatting
-- Syntax-highlighted tracebacks
-- File/line number clickable links
-- Configurable stack trace depth
-- See: [Python Stack Traces](Logging-PythonStackTraces.md)
-
-### 7. WPF Trace Support
-- Capture WPF binding errors and trace output
-- Configurable trace level (Off, Error, Warning, Information, Verbose)
-- Helps debug XAML binding issues
-
----
-
-## 📊 Color Keywords
-
-Automatic syntax highlighting for common patterns:
-
-| Pattern | Color | Example |
-|---------|-------|---------|
-| **Success** | Green | `✓`, `SUCCESS`, `PASS` |
-| **Warning** | Orange | `WARNING`, `⚠️`, `SKIP` |
-| **Error** | Red | `ERROR`, `FAIL`, `❌` |
-| **Info** | Blue | `INFO`, `ℹ️` |
-| **Numbers** | Cyan | `123`, `45.67` |
-| **Strings** | Yellow | `"text"`, `'value'` |
-| **JSON Keys** | Purple | `"name":`, `"id":` |
-
-See: [Complete Color Keywords List](Logging-ColorKeywords.md)
-
----
-
-## 🔧 Configuration
-
-### Output Sinks
-
-**UI Sink (RichTextBox)**
-```csharp
-using RevitDevTool.Logging;
-
-// Logs appear in Trace Panel with syntax highlighting
-_loggingService.Initialize(isDarkTheme: true);
-```
-
-**File Sink**
-```csharp
-var config = new LogConfig
-{
-    IsSaveLogEnabled = true,
-    SaveFormat = LogSaveFormat.Json,  // or LogSaveFormat.Text
-    LogFolder = @"C:\Logs",
-    TimeInterval = RollingInterval.Day,  // Daily log files
-    AutoClean = true  // Clean old logs automatically
-};
-```
-
-**External File Only Mode**
-```csharp
-var config = new LogConfig
-{
-    IsSaveLogEnabled = true,
-    UseExternalFileOnly = true,  // Skip UI, log to file only
-    SaveFormat = LogSaveFormat.Json
-};
-```
-
-**Log File Formats**:
-- **JSON**: Structured JSON format for parsing `log_<pid>_YYYYMMDD.json`
-- **Text**: Human-readable with timestamps `log_<pid>_YYYYMMDD.log`
-
-**Rolling Intervals**:
-- `Infinite` - Single log file
-- `Year`, `Month`, `Day` - Time-based rotation
-- `Hour`, `Minute` - Fine-grained rotation
-
----
-
-### Revit Enrichers
-
-Add Revit context automatically to every log entry:
-
-```csharp
-using RevitDevTool.Logging.Enums;
-
-var config = new LogConfig
-{
-    RevitEnrichers = RevitEnricher.RevitVersion 
-                   | RevitEnricher.RevitDocumentTitle
-                   | RevitEnricher.RevitDocumentPathName
-};
-```
-
-**Available Enrichers**:
-
-| Enricher | Description | Example Output |
-|----------|-------------|----------------|
-| `RevitVersion` | Revit version number | `"RevitVersion": "2024"` |
-| `RevitBuild` | Build number | `"RevitBuild": "20240101_0000"` |
-| `RevitUserName` | Current user name | `"RevitUserName": "JohnDoe"` |
-| `RevitLanguage` | UI language code | `"RevitLanguage": "ENU"` |
-| `RevitDocumentTitle` | Document title | `"RevitDocumentTitle": "Sample Project"` |
-| `RevitDocumentPathName` | Document file path | `"RevitDocumentPathName": "C:\\Projects\\Sample.rvt"` |
-| `RevitDocumentModelPath` | Model path | `"RevitDocumentModelPath": "C:\\Projects\\Sample.rvt"` |
-
-**Default Enrichers**: `RevitVersion | RevitDocumentTitle`
-
-**Example JSON Output with Enrichers**:
-```json
-{
-  "Timestamp": "2024-02-13 15:30:45.123",
-  "Level": "Information",
-  "Message": "Starting wall analysis",
-  "RevitVersion": "2024",
-  "RevitDocumentTitle": "Office Building",
-  "RevitDocumentPathName": "C:\\Projects\\Office.rvt"
-}
+# No import needed - print() is automatically redirected to trace log
 ```
 
 ---
 
-### Filter Keywords
+## Features
 
-Automatically detect log levels from message content:
+### Real-Time Logging
+- Configurable log levels (Debug, Information, Warning, Error, Fatal)
+- Color-coded output for easy identification
+- Auto-start listening on Revit startup
+- Cascadia Mono font for better readability
 
-```csharp
-var config = new LogConfig
-{
-    FilterKeywords = new LogFilterKeywords
-    {
-        Information = "info,success,completed",
-        Warning = "warning,warn,caution",
-        Error = "error,failed,exception",
-        Critical = "fatal,critical,crash"
-    }
-};
-```
+### Console Redirection
+- Captures `Console.WriteLine()` output
+- Python `print()` statements automatically redirected
+- No need to change existing code
 
-**How it works**:
-```csharp
-Trace.WriteLine("Operation completed");  // → Information (matched "completed")
-Trace.WriteLine("WARNING: File not found");  // → Warning (matched "WARNING")
-Trace.WriteLine("ERROR: Connection failed");  // → Error (matched "ERROR", "failed")
-Trace.WriteLine("FATAL: System crash");  // → Critical (matched "FATAL", "crash")
-```
-
-**Prefix Detection**: Automatically detects `[INFO]`, `[WARN]`, `[ERROR]`, `[FATAL]`, `[DEBUG]` prefixes.
-
----
+### Keyword Detection
+Automatically detects log levels from message content - see [Color Keywords](Logging-ColorKeywords.md)
 
 ### Pretty JSON Output
+Enable in settings to automatically format complex objects as indented JSON - see [Pretty JSON Example](#pretty-json-output)
 
-Automatic JSON formatting for complex objects:
+### Python Stack Traces
+Full stack trace support for Python/pyRevit scripts - see [Python Stack Traces](Logging-PythonStackTraces.md)
+
+### Geometry Visualization Integration
+Log geometry objects directly - they appear in 3D view - see [Visualization](Visualization-Overview.md)
+
+---
+
+## Important Notes
+
+> **For Trace Geometry or Pretty JSON**, you must use `Trace` methods that accept `object` parameters directly (not string formatting).
+
+**Supported for both Trace Geometry and Pretty JSON:**
+- `Trace.Write(object value)`
+- `Trace.WriteLine(object value)`
+- `Trace.WriteIf(bool condition, object value)`
+- `Trace.WriteLineIf(bool condition, object value)`
+
+**Supported for Pretty JSON only:**
+- `Trace.Write(object value, string category)`
+- `Trace.WriteLine(object value, string category)`
+- `Trace.WriteIf(bool condition, object value, string category)`
+- `Trace.WriteLineIf(bool condition, object value, string category)`
+- `Trace.TraceInformation(string format, params object[] args)`
+- `Trace.TraceWarning(string format, params object[] args)`
+- `Trace.TraceError(string format, params object[] args)`
+
+> Methods from `Console` and `Debug` will convert objects to strings using `.ToString()` before reaching the tool, disabling visualization features.
+
+---
+
+## Pretty JSON Output
+
+Enable **Pretty JSON** in settings to automatically format complex objects:
+
+![Logging Settings](images/RevitDevTool_LoggingSettings.png)
 
 ```csharp
-var config = new LogConfig
+// Log complex objects with automatic JSON formatting
+var auditLog = new
 {
-    EnablePrettyJson = true
+    EventId = Guid.NewGuid(),
+    Timestamp = DateTime.UtcNow,
+    User = new { Id = "user456", Role = "Administrator" },
+    Changes = new[]
+    {
+        new { Property = "MaxConnections", OldValue = 100, NewValue = 200 }
+    }
 };
 
-// Objects are automatically serialized to formatted JSON
-var data = new { Name = "Wall", Count = 42, Status = "Active" };
-Trace.WriteLine(data);
+Trace.WriteLine(auditLog);  // Formatted JSON when Pretty JSON is enabled
 ```
 
-**Output**:
+**Output:**
 ```json
 {
-  "Name": "Wall",
-  "Count": 42,
-  "Status": "Active"
+  "EventId": "a1b2c3d4-...",
+  "Timestamp": "2026-01-18T10:30:00Z",
+  "User": {
+    "Id": "user456",
+    "Role": "Administrator"
+  },
+  "Changes": [
+    { "Property": "MaxConnections", "OldValue": 100, "NewValue": 200 }
+  ]
 }
 ```
 
 ---
 
-### WPF Trace Support
+## Advanced Topics
 
-Capture WPF binding errors and trace output:
-
-```csharp
-using System.Diagnostics;
-
-var config = new LogConfig
-{
-    IncludeWpfTrace = true,
-    WpfTraceLevel = SourceLevels.Warning  // Off, Error, Warning, Information, Verbose
-};
-```
-
-**Use case**: Debug XAML binding issues without external tools.
+- **[Color Keywords](Logging-ColorKeywords.md)** - Automatic log level detection from message content
+- **[Python Stack Traces](Logging-PythonStackTraces.md)** - Enhanced Python error formatting
+- **[Geometry Visualization](Visualization-Overview.md)** - Display geometry from trace logs
 
 ---
 
-### Stack Trace Configuration
+## UI Features
 
-```csharp
-var config = new LogConfig
-{
-    IncludeStackTrace = true,  // Include stack trace in logs
-    StackTraceDepth = 3        // Number of stack frames
-};
-```
-
----
-
-### Initialize Logging Service
-
-```csharp
-using RevitDevTool.Logging;
-
-public class AppInitializer
-{
-    private readonly ILoggingService _loggingService;
-
-    public void Initialize(bool isDarkTheme)
-    {
-        // Initialize with theme
-        _loggingService.Initialize(isDarkTheme);
-        
-        // Register built-in listeners
-        _loggingService.RegisterTraceListeners();
-    }
-}
-```
+- **Dockable Panel**: Integrated with Revit's interface
+- **Theme Support**: Works with Revit's light and dark themes (2024+)
+- **Auto-scroll**: Automatically scrolls to show new entries
+- **Copy/Paste**: Standard keyboard shortcuts work
+- **Clear Function**: Reset log output on demand
+- **Log Level Filtering**: Real-time message filtering
 
 ---
 
-## 🎯 Common Use Cases
+## Best Practices
 
-### Basic Script Logging
-```python
-# Use print() - redirected to Trace panel
-print("Starting analysis...")
-print(f"Processing {len(elements)} elements")
-print("Analysis complete ✓")
-```
-
-### Log Level Detection with Keywords
-```python
-# Messages automatically get correct log level
-print("INFO: Starting wall analysis")      # → Information
-print("SUCCESS: Analysis completed")        # → Information
-print("WARNING: Some elements skipped")     # → Warning 
-print("ERROR: Failed to load configuration") # → Error
-print("FATAL: System crash detected")       # → Critical
-```
-
-### With Revit Enrichers
-```csharp
-// Every log entry automatically includes Revit context
-Trace.TraceInformation("Creating walls");
-// Output includes: RevitVersion="2024", RevitDocumentTitle="Office Building"
-```
-
-### Log to File Only (Performance Mode)
-```csharp
-// Skip UI, log directly to file for better performance
-var config = new LogConfig
-{
-    IsSaveLogEnabled = true,
-    UseExternalFileOnly = true,  // No UI overhead
-    SaveFormat = LogSaveFormat.Json,
-    LogFolder = @"C:\RevitLogs"
-};
-```
-
-### Geometry Visualization
-```python
-from Autodesk.Revit.DB import Line, XYZ
-
-# Create geometry
-start = XYZ(0, 0, 0)
-end = XYZ(10, 10, 0)
-line = Line.CreateBound(start, end)
-
-# Print geometry object - appears in 3D view
-print("Boundary line:")
-print(line)
-```
-
-### Pretty JSON Output
-```python
-import json
-
-data = {"walls": 42, "doors": 18, "windows": 36}
-print(json.dumps(data, indent=2))
-# Automatic syntax highlighting in Trace panel
-```
-
-**Or from C#**:
-```csharp
-var data = new { Walls = 42, Doors = 18, Windows = 36 };
-Trace.WriteLine(data);  // Automatically formatted as JSON
-```
-
-### Multi-Instance Logging
-```csharp
-// Process ID in filename prevents conflicts
-// log_12345_20240213.log  ← Process 12345
-// log_67890_20240213.log  ← Process 67890
-```
-
-### WPF Binding Debug
-```csharp
-// Capture WPF binding errors
-var config = new LogConfig
-{
-    IncludeWpfTrace = true,
-    WpfTraceLevel = SourceLevels.Error
-};
-
-// XAML binding errors now appear in Trace panel
-```
-
-### Python Error Handling
-```python
-try:
-    result = risky_operation()
-except Exception as e:
-    print(f"ERROR: Operation failed: {e}")
-    # Beautiful stack trace with syntax highlighting
-```
+1. **Use Appropriate Log Levels**: Information for status, Warning for non-critical issues, Error for problems
+2. **Meaningful Messages**: Include element IDs, counts, and relevant context
+3. **Document Workflow**: Use logging to track script progress and results
 
 ---
 
-## 🛠️ Technical Details
+## Troubleshooting
 
-For developers extending the logging system:
-
-
----
-
-## 📖 Related Modules
-
-- [CodeExecute Module](CodeExecute-Overview.md) - Code execution framework
-- [Visualization Module](Visualization-Overview.md) - Geometry display
-- [Home](Home.md) - Main documentation hub
+- **Missing Logs**: Check log level settings match your trace calls
+- **No Output**: Ensure logger is enabled (toggle Start/Stop Listener)
+- **Performance**: Console redirection has minimal overhead
 
 ---
 
-**Supported Output:** Trace, Console, Debug  
-**Theme Support:** Dark/Light mode  
-**Integration:** Python, C#, Any .NET language
+## Examples
+
+See demo scripts:
+- [Log.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/Log.cs) - C# logging examples
+- [logging_format_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py) - Python logging examples

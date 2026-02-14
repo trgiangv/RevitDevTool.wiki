@@ -1,7 +1,7 @@
 # Example: Curve Visualization
 
 **Demo:** Visualize curves and edges in 3D view  
-**Script:** [`visualization_curve_script.py`](../../source/RevitDevTool.Dashboard/commands/visualization_curve_script.py)  
+**Script:** [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)  
 **Time:** 1-2 minutes
 
 ---
@@ -84,17 +84,17 @@ print(arc)
 
 ## Try It Yourself
 
-1. **Load** folder: `source/RevitDevTool.Dashboard/commands/`
+1. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
 2. **Execute** `visualization_curve_script.py`
 3. **Pick** edges when prompted (or ESC to skip)
 4. **See** geometry in 3D view
 
-**Full source:** [`visualization_curve_script.py`](../../source/RevitDevTool.Dashboard/commands/visualization_curve_script.py)
+**Full source:** [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
 
 ---
 
 ## Related Examples
 
-- **XYZ points** → [`visualization_xyz_script.py`](../../source/RevitDevTool.Dashboard/commands/visualization_xyz_script.py)
-- **Solids & faces** → [`visualization_solid_script.py`](../../source/RevitDevTool.Dashboard/commands/visualization_solid_script.py)
-- **Data analysis** → [`data_analysis_script.py`](../../source/RevitDevTool.Dashboard/commands/data_analysis_script.py)
+- **XYZ points** → [`visualization_xyz_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py)
+- **Solids & faces** → [`visualization_solid_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py)
+- **Data analysis** → [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)

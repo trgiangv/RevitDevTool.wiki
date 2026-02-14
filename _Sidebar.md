@@ -6,7 +6,7 @@
 - [Example: Data Analysis](Examples-DataAnalysis)
 - [Example: Visualization](Examples-VisualizationCurves)
 - [Example: Logging](Examples-LoggingFormat)
-- [Example: Dashboard](Examples-Dashboard)
+- [Example: Python Dashboard](Examples-Dashboard)
 
 ## 📦 Modules
 

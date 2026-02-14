@@ -4,6 +4,8 @@
 
 This module provides a plugin-based architecture for discovering and executing .NET assemblies and Python scripts directly within Revit, with automatic dependency management and hot-reload capabilities.
 
+![Python Demo](images/RevitDevTool_PythonDemo.gif)
+
 ---
 
 ## What It Does

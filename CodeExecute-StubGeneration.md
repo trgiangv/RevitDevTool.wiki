@@ -2,6 +2,8 @@
 
 RevitDevTool includes **PythonNetStubGenerator** - generates Python type hints directly from .NET assemblies instead of relying on outdated community stubs.
 
+![Python Stubs](images/RevitDevTool_PythonStubs.png)
+
 ---
 
 ## The Problem

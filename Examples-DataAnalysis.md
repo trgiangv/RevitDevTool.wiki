@@ -1,7 +1,7 @@
 # Example: Data Analysis with Polars
 
 **Demo:** Collect Revit data → Analyze with Polars → Visualize results  
-**Script:** [`data_analysis_script.py`](../../source/RevitDevTool.Dashboard/commands/data_analysis_script.py)  
+**Script:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)  
 **Time:** 2-3 minutes
 
 ---
@@ -117,17 +117,17 @@ for wall in outlier_walls:
 
 1. **Open** RevitDevTool panel
 2. **Navigate** to CodeExecute tab
-3. **Load** folder: `source/RevitDevTool.Dashboard/commands/`
+3. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
 4. **Click** `data_analysis_script.py`
 5. **Watch** dependencies install (first run only)
 6. **See** results in Trace Panel + 3D view
 
-**Full source:** [`data_analysis_script.py`](../../source/RevitDevTool.Dashboard/commands/data_analysis_script.py)
+**Full source:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)
 
 ---
 
 ## Related Examples
 
-- **Logging tests** → [`logging_format_script.py`](../../source/RevitDevTool.Dashboard/commands/logging_format_script.py)
-- **Visualization tests** → [`visualization_curve_script.py`](../../source/RevitDevTool.Dashboard/commands/visualization_curve_script.py)
-- **Dashboard UI** → [`dashboard_script.py`](../../source/RevitDevTool.Dashboard/commands/dashboard_script.py)
+- **Logging tests** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)
+- **Visualization tests** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
+- **Dashboard UI** → [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)

@@ -1,8 +1,10 @@
 # Example: Dashboard with WebView2
 
 **Demo:** Full-featured dashboard with web UI  
-**Script:** [`dashboard_script.py`](../../source/RevitDevTool.Dashboard/commands/dashboard_script.py)  
+**Script:** [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)  
 **Time:** 3-5 minutes
+
+![Python Dashboard](images/RevitDevTool_PythonDashboard.png)
 
 ---
 
@@ -171,20 +173,20 @@ Return Result → JavaScript → Update UI
 
 ## Try It Yourself
 
-1. **Load** folder: `source/RevitDevTool.Dashboard/commands/`
+1. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
 2. **Execute** `dashboard_script.py`
 3. **Wait** for data collection (~2-3 seconds)
 4. **Explore** dashboard UI
 5. **Click** export button to generate Excel
 
-**Full source:** [`dashboard_script.py`](../../source/RevitDevTool.Dashboard/commands/dashboard_script.py)
+**Full source:** [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)
 
 ---
 
 ## Project Structure
 
 ```
-RevitDevTool.Dashboard/
+RevitDevTool.PythonDemo/
 ├── commands/
 │   └── dashboard_script.py       ← Entry point
 ├── revit_dashboard/
@@ -206,6 +208,6 @@ RevitDevTool.Dashboard/
 
 ## Related Examples
 
-- **Data analysis** → [`data_analysis_script.py`](../../source/RevitDevTool.Dashboard/commands/data_analysis_script.py)
-- **Logging** → [`logging_format_script.py`](../../source/RevitDevTool.Dashboard/commands/logging_format_script.py)
-- **Visualization** → [`visualization_curve_script.py`](../../source/RevitDevTool.Dashboard/commands/visualization_curve_script.py)
+- **Data analysis** → [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)
+- **Logging** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)
+- **Visualization** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)

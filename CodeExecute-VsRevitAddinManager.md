@@ -1,139 +1,106 @@
-# 50: RevitDevTool vs RevitAddinManager
+# RevitDevTool vs RevitAddinManager
 
-**Scope:** Compares RevitDevTool's rapid execution model with traditional Revit add-in management.
-
-**Key advantages of RevitDevTool:**
-1. **Auto dependency loading** - Dependencies (Python packages, .NET assemblies) loaded automatically
-2. **File watcher + hot reload** - Changes detected and applied immediately without restart
-3. **Focused dev loop** - Removes unnecessary features to prioritize speed
+Compares RevitDevTool with RevitAddinManager - both are tools for loading and executing Revit add-ins dynamically.
 
 ---
 
-## Core Differences
+## Key Differences
 
-| Aspect | RevitAddinManager | RevitDevTool |
-|--------|-------------------|--------------|
-| **Purpose** | Load standard Revit add-ins | Execute code dynamically |
-| **Language** | C# only | C# + Python |
-| **Dependencies** | Manual (NuGet restore required) | ✅ Automatic (UV for Python, auto-load for .NET) |
-| **Reload** | Manual restart required | ✅ File watcher + hot reload |
-| **Development Speed** | Slow (build → restart cycle) | ✅ Fast (save → instant reload) |
-| **Target Use Case** | Production add-ins | Development + rapid iteration |
+RevitDevTool provides three main advantages over RevitAddinManager:
+
+### 1. Auto Reload on New IExternalCommand
+
+**RevitAddinManager:**
+- Loads commands at startup
+- New IExternalCommand classes require manual reload
+
+**RevitDevTool:**
+- Automatically detects new IExternalCommand classes
+- Loads new commands without manual reload
+
+When you add a new IExternalCommand to your DLL and rebuild, RevitDevTool automatically discovers and loads it - no need to manually reload the add-in.
+
+### 2. Auto Load Dependencies
+
+**RevitAddinManager:**
+- Loads only specified DLLs
+- Dependencies must be explicitly configured
+
+**RevitDevTool:**
+- **Loads all DLLs into Revit by default**
+- No configuration needed for dependencies
+
+RevitDevTool automatically loads all DLLs, including dependencies like NuGet packages, without requiring manual setup.
+
+**Example:**
+```csharp
+using Newtonsoft.Json;
+
+public class MyCommand : IExternalCommand
+{
+    public Result Execute(...)
+    {
+        var json = JsonConvert.SerializeObject(data);
+        // Newtonsoft.Json.dll loaded automatically
+    }
+}
+```
+
+### 3. No Temp Folder Copy (.NET 4.8 / Revit 2024 and Earlier)
+
+**RevitAddinManager:**
+- Copies DLLs to a temporary folder before loading
+- Required for .NET Framework to handle file locking
+
+**RevitDevTool:**
+- For Revit 2024 and earlier (.NET Framework 4.8):
+  - **No temp folder copy needed**
+  - Loads DLLs directly
+  - Faster loading, simpler debugging
+
+This eliminates the temp folder step, making debugging easier.
 
 ---
 
-## Why RevitDevTool is Faster
+## Development Workflow
 
-### 1. Auto Dependency Loading
-
-**RevitAddinManager (Manual):**
+### RevitAddinManager Workflow
 ```
-1. Modify csproj
-2. Run NuGet restore
-3. Build project
-4. Copy DLL + dependencies manually
-5. Restart Revit
+1. Edit code in Visual Studio
+2. Build project
+3. Manually reload add-in to detect new commands
+4. Test changes
 ```
 
-**RevitDevTool (Automatic):**
-```python
-# /// script
-# dependencies = ["pandas==1.5.3"]
-# ///
-
-import pandas  # ← Auto-installed by UV resolver
-# Just write code, dependencies resolved automatically
+### RevitDevTool Workflow
+```
+1. Edit code in Visual Studio
+2. Build project (Ctrl+Shift+B)
+3. New IExternalCommand classes automatically detected and loaded
+4. Test changes
 ```
 
-### 2. File Watcher + Hot Reload
-
-**RevitAddinManager (Restart Required):**
-```
-1. Edit code
-2. Build DLL
-3. Copy to add-ins folder
-4. Restart Revit (30+ seconds)
-5. Test changes
-```
-
-**RevitDevTool (Instant):**
-```
-1. Edit code
-2. Save file
-3. File watcher detects change
-4. Hot reload applies (< 1 second)
-5. Test changes
-```
-
-**Iteration speed:** RevitDevTool dev loop is **10-20x faster** due to no restart overhead.
-
----
-
-## What RevitDevTool Removes
-
-To achieve fast iteration, RevitDevTool eliminates features not needed in dev loop:
-
-| Feature | RevitAddinManager | RevitDevTool | Why Removed? |
-|---------|-------------------|--------------|--------------|
-| **Ribbon UI** | ✅ Yes | ❌ No | Slows startup, not needed for scripts |
-| **Custom menus** | ✅ Yes | ❌ No | Overhead, use simple file execution |
-| **Event handlers** | ✅ Yes | ❌ No | Complexity, focus on direct execution |
-| **Manifest files** | Required | ❌ No | File-based discovery simpler |
-| **Installation** | Required | ❌ No | Share via Git, instant access |
-
-**Result:** Faster startup, simpler workflow, focused on code execution only.
-
----
-
-## When to Use What
-
-### Use RevitAddinManager For:
-- ✅ **Production add-ins** (shipping to users)
-- ✅ **Long-term tools** (maintained over years)
-- ✅ **Complex features** (multiple commands, ribbon UI)
-- ✅ **Plugin distribution** (package + sell)
-
-### Use RevitDevTool For:
-- ✅ **Development iteration** (rapid testing)
-- ✅ **Data analysis** (Python + pandas + automatic deps)
-- ✅ **Quick fixes** (ad-hoc scripts)
-- ✅ **Fast prototyping** (file watcher + hot reload)
-
----
-
-## Dev Loop Comparison
-
-### RevitAddinManager Cycle
-```
-Edit code → Build → Copy DLL → Restart Revit → Test
-(~30-60 seconds per iteration)
-```
-
-### RevitDevTool Cycle
-```
-Edit code → Save → Hot reload → Test
-(~1-2 seconds per iteration)
-```
-
-**Speed advantage:** RevitDevTool removes build/restart overhead → **20-30x faster iteration**.
+**Benefits:**
+- New commands automatically discovered
+- All DLLs loaded by default
+- No temp folder for .NET 4.8
 
 ---
 
 ## Summary
 
-**RevitDevTool Key Advantages:**
-1. ✅ **Auto dependency loading** - No manual NuGet/pip management
-2. ✅ **File watcher + hot reload** - Instant changes without restart
-3. ✅ **Removes unnecessary features** - No ribbons, menus, events → faster dev loop
+**RevitDevTool advantages:**
 
-**Best Practice:**
-- Use RevitDevTool for development (fast iteration)
-- Migrate to RevitAddinManager for production (if shipping to users)
+1. **Auto reload on new IExternalCommand** - Automatically detects and loads new IExternalCommand classes
+2. **Auto load dependencies** - Loads all DLLs into Revit by default
+3. **No temp folder copy** - For .NET 4.8 (Revit 2024-), loads directly without temp folder
+
+**Result:** Simpler workflow with automatic command detection.
 
 ---
 
 ## See Also
 
-- [.NET Runtime](CodeExecute-DotNetRuntime.md) - How hot reload works
-- [Python Runtime](CodeExecute-PythonRuntime.md) - Auto dependency resolution
+- [.NET Runtime](CodeExecute-DotNetRuntime.md) - How .NET commands are executed
+- [Python Runtime](CodeExecute-PythonRuntime.md) - Python execution
 - [vs pyRevit](CodeExecute-VsPyRevit.md) - Python execution comparison

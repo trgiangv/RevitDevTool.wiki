@@ -613,9 +613,9 @@ print(df.groupby("Level").size())
 
 ## Next Steps
 
-- See **[Dependency-Resolution](../../wiki/Dependency-Resolution)** for PEP 723 details
-- See **[Dashboard-Reference](../../wiki/Dashboard-Reference)** for modern UI patterns
-- See **[Data Analysis Example](Examples-DataAnalysis.md)** for working example
+- See **[Python Ecosystems](CodeExecute-PythonEcosystems.md)** for PEP 723 dependency management
+- See **[Python Dashboard Example](Examples-Dashboard.md)** for modern UI patterns with WebView2
+- See **[Data Analysis Example](Examples-DataAnalysis.md)** for Polars analytics
 
 ---
 

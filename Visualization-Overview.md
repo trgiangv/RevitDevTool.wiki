@@ -4,6 +4,8 @@
 
 Display Revit geometry (curves, faces, solids, meshes, points, bounding boxes) directly in the active 3D view without creating model elements or affecting the Revit database.
 
+![Trace Geometry](images/RevitDevTool_TraceGeometry.gif)
+
 ---
 
 ## 📚 Documentation
@@ -20,7 +22,7 @@ Display Revit geometry (curves, faces, solids, meshes, points, bounding boxes) d
 
 ### Python: Visualize Geometry
 
-See [visualization_curve_script.py](../../source/RevitDevTool.Dashboard/commands/visualization_curve_script.py):
+See [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py):
 
 ```python
 from Autodesk.Revit.DB import Line, XYZ
@@ -36,13 +38,13 @@ print(line)
 ```
 
 **More examples:**
-- [visualization_xyz_script.py](../../source/RevitDevTool.Dashboard/commands/visualization_xyz_script.py) - Point visualization
-- [visualization_curve_script.py](../../source/RevitDevTool.Dashboard/commands/visualization_curve_script.py) - Curve and edge visualization
-- [visualization_solid_script.py](../../source/RevitDevTool.Dashboard/commands/visualization_solid_script.py) - Solid and face visualization
+- [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py) - Point visualization
+- [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py) - Curve and edge visualization
+- [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py) - Solid and face visualization
 
 ### C#: Visualize with TraceGeometry
 
-See [RevitDevTool.Test/CurveVisualization.cs](../../source/RevitDevTool.Test/CurveVisualization.cs):
+See [RevitDevTool.DotnetDemo/CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs):
 
 ```csharp
 using Autodesk.Revit.DB;
@@ -58,11 +60,11 @@ TraceGeometry.Show(line);
 ```
 
 **More examples:**
-- [XYZVisualization.cs](../../source/RevitDevTool.Test/XYZVisualization.cs) - Point visualization
-- [CurveVisualization.cs](../../source/RevitDevTool.Test/CurveVisualization.cs) - Curve visualization
-- [SolidVisualization.cs](../../source/RevitDevTool.Test/SolidVisualization.cs) - Solid visualization
-- [FaceVisualization.cs](../../source/RevitDevTool.Test/FaceVisualization.cs) - Face visualization
-- [MeshVisualization.cs](../../source/RevitDevTool.Test/MeshVisualization.cs) - Mesh visualization
+- [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/XYZVisualization.cs) - Point visualization
+- [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs) - Curve visualization
+- [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/SolidVisualization.cs) - Solid visualization
+- [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/FaceVisualization.cs) - Face visualization
+- [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/MeshVisualization.cs) - Mesh visualization
 
 ---
 
@@ -137,89 +139,26 @@ See: [Complete Geometry Types Reference](Visualization-GeometryTypes.md)
 
 ## 🎯 Common Use Cases
 
-### Visualize Analysis Results
+- **Analysis Results** - Visualize wall centerlines, room boundaries, analytical geometry
+- **Debug Geometry** - Test line/curve creation, verify geometry operations
+- **Highlight Elements** - Show specific elements matching criteria
+- **Bounding Boxes** - Quick spatial previews of elements
+- **Intersection Testing** - Display intersection points, overlap geometry
+- **Path Visualization** - Show circulation paths, piping routes, duct runs
 
-```python
-from Autodesk.Revit.DB import FilteredElementCollector, Wall
-
-doc = __revit__.ActiveUIDocument.Document
-walls = FilteredElementCollector(doc).OfClass(Wall)
-
-# Visualize wall centerlines - print geometry objects
-for wall in walls:
-    curve = wall.Location.Curve
-    print(curve)
-```
-
-### Debug Geometry Creation
-
-```python
-from Autodesk.Revit.DB import Line, XYZ
-
-# Test line creation
-points = [XYZ(0, 0, 0), XYZ(10, 0, 0), XYZ(10, 10, 0), XYZ(0, 10, 0)]
-
-for i in range(len(points) - 1):
-    line = Line.CreateBound(points[i], points[i + 1])
-    print(line)
-    # Verify each line visually
-```
-
-### Highlight Elements
-
-```python
-from Autodesk.Revit.DB import FilteredElementCollector, Wall
-
-# Find walls by criteria
-walls = FilteredElementCollector(doc).OfClass(Wall).ToElements()
-target_walls = [w for w in walls if w.WallType.Name == "Interior - Partition"]
-
-# Highlight by printing geometry
-for wall in target_walls:
-    print(wall.Location.Curve)
-```
-
-### Display Bounding Boxes
-
-```python
-from Autodesk.Revit.DB import FilteredElementCollector, Room
-
-rooms = FilteredElementCollector(doc).OfClass(Room).ToElements()
-
-for room in rooms:
-    bbox = room.get_BoundingBox(None)
-    if bbox:
-        print(bbox)
-```
+**See complete examples:**
+- Python: [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
+- C#: [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs)
 
 ---
 
 ## ⚡ Performance Tips
 
-### 1. Batch Display
-Display multiple geometries in single operation:
-```python
-geometries = [line1, line2, line3, line4]
-for geom in geometries:
-    print(geom)
-```
-
-### 2. Clear When Done
-Remove visualization after analysis:
-```python
-# Clear all displayed geometry
-TraceGeometry.Clear()
-```
-
-### 3. Limit Complexity
-- Avoid displaying thousands of objects
-- Use representative samples
-- Simplify complex meshes
-
-### 4. Use Appropriate Types
-- Use Lines instead of complex curves when possible
-- Use BoundingBoxXYZ for quick previews
-- Simplify Solids to Faces when detail not needed
+1. **Batch Display** - Print multiple geometries in loops
+2. **Clear Regularly** - Use Clear Geometry button to avoid clutter
+3. **Limit Complexity** - Avoid displaying thousands of objects at once
+4. **Use Simple Types** - Lines instead of complex curves, BoundingBoxXYZ for previews
+5. **Representative Samples** - Show subsets rather than entire collections
 
 ---
 
@@ -238,6 +177,7 @@ The **Clear Geometry** button displays a live count badge showing the number of 
 
 For developers extending the visualization system:
 
+![Visualization Settings](images/RevitDevTool_VisalizationSettings.png)
 
 ---
 

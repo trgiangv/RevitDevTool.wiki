@@ -2,6 +2,8 @@
 
 Complete guide to how RevitDevTool executes Python scripts with automatic dependency management.
 
+![Python Dependency Resolve](images/RevitDevTool_PythonDependencyResolve.gif)
+
 ---
 
 ## Overview: The Complete Flow

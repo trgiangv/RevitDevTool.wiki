@@ -111,71 +111,21 @@ Trace.Write(point)
 
 ---
 
-## Advanced Usage Examples
+## Usage Examples
 
-### Example 1: Debugging Element Geometry
+See complete working examples in the repository:
 
-```csharp
-foreach (Element element in selectedElements)
-{
-    Trace.TraceInformation($"Processing element: {element.Id}");
-    
-    var solids = element.GetSolids();
-    if (solids.Any())
-    {
-        Trace.Write(solids);
-        Trace.TraceInformation($"Found {solids.Count} solids");
-    }
-    else
-    {
-        Trace.TraceWarning($"No solids found for element {element.Id}");
-    }
-}
-```
+**C# Examples:**
+- [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs) - Lines, arcs, curves
+- [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/SolidVisualization.cs) - 3D solids
+- [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/FaceVisualization.cs) - Faces and surfaces
+- [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/MeshVisualization.cs) - Mesh geometry
+- [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/XYZVisualization.cs) - Points and axes
 
-### Example 2: Visualizing Analysis Results
-
-```csharp
-// Visualize structural analysis results
-var analysisPoints = CalculateStressPoints(beam);
-Trace.Write(analysisPoints);
-
-// Show critical areas
-var criticalFaces = GetCriticalFaces(beam);
-Trace.Write(criticalFaces);
-
-Trace.TraceInformation($"Analysis complete: {analysisPoints.Count} points analyzed");
-```
-
-### Example 3: Python Script Integration
-
-```python
-# Python script for geometry analysis
-import clr
-clr.AddReference("RevitAPI")
-clr.AddReference("System.Diagnostics.TraceSource")
-from Autodesk.Revit.DB import *
-from System.Diagnostics import Trace
-
-def analyze_walls(walls):
-    Trace.TraceInformation("Starting wall analysis...")
-    
-    for wall in walls:
-        # Get wall geometry
-        geometry = wall.get_Geometry(Options())
-        
-        for geo_obj in geometry:
-            if isinstance(geo_obj, Solid) and geo_obj.Volume > 0:
-                # Visualize the solid
-                Trace.Write(geo_obj)
-                
-                # Log information
-                Trace.TraceInformation(f"Wall {wall.Id}: Volume = {geo_obj.Volume}")
-
-# Usage
-selected_walls = [doc.GetElement(id) for id in uidoc.Selection.GetElementIds()]
-analyze_walls(selected_walls)
-```
+**Python Examples:**
+- [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py) - Curve visualization
+- [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py) - Solid visualization
+- [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py) - Point visualization
 
 ---
 
