@@ -8,16 +8,19 @@ Complete guide to how RevitDevTool executes Python scripts with automatic depend
 
 ## Overview: The Complete Flow
 
-```
-Write script → Declare dependencies → Click Execute
-    ↓
-1. Parse PEP 723 block (dependency declaration)
-2. Check with UV (what needs installing?)
-3. Install if needed (automatic, with progress)
-4. Create Python scope (inject __revit__, __file__, __root__)
-5. Setup environment (Revit API, output redirection)
-6. Execute script
-7. Cleanup (clear module cache for next run)
+```mermaid
+flowchart TD
+    A[Write script + Declare dependencies] --> B[Click Execute]
+    B --> C[1. Parse PEP 723 block]
+    C --> D[2. Check with UV<br/>what needs installing?]
+    D --> E{Dependencies<br/>needed?}
+    E -->|Yes| F[3. Install with progress dialog]
+    E -->|No| G[4. Create Python scope]
+    F --> G
+    G --> H[5. Inject __revit__, __file__, __root__]
+    H --> I[6. Setup environment<br/>Revit API, output redirection]
+    I --> J[7. Execute script]
+    J --> K[8. Cleanup<br/>clear module cache]
 ```
 
 **Key advantage:** User just declares dependencies in script. System handles everything else automatically.
@@ -121,23 +124,14 @@ RevitDevTool uses **UV** as the dependency resolver backend.
 
 ### How UV Resolves Dependencies
 
-```
-User declares: ["pandas==1.5.3", "numpy>=1.24"]
-    ↓
-UV reads package metadata from PyPI
-    ↓
-SAT solver checks all combinations:
-  ├─ pandas 1.5.3 requires: numpy, python-dateutil, pytz
-  ├─ numpy >=1.24 compatible with pandas? ✓
-  ├─ python-dateutil compatible? ✓
-  └─ All packages compatible? ✓
-    ↓
-Result: Install exact versions
-  ├─ pandas 1.5.3
-  ├─ numpy 1.24.0
-  ├─ python-dateutil 2.8.2
-  ├─ pytz 2023.3
-  └─ six 1.16.0
+```mermaid
+flowchart TD
+    A["User declares:<br/>pandas==1.5.3, numpy>=1.24"] --> B[UV reads package<br/>metadata from PyPI]
+    B --> C[SAT solver checks<br/>all combinations]
+    C --> D[pandas 1.5.3 requires:<br/>numpy, python-dateutil, pytz]
+    D --> E{All packages<br/>compatible?}
+    E -->|Yes| F[Install exact versions:<br/>• pandas 1.5.3<br/>• numpy 1.24.0<br/>• python-dateutil 2.8.2<br/>• pytz 2023.3<br/>• six 1.16.0]
+    E -->|No| G[❌ Error:<br/>Version conflict]
 ```
 
 ### UV vs pip Example
@@ -180,28 +174,16 @@ Speed varies by network connection and package size. UV is consistently faster d
 
 ### 7 Phases
 
-```
-1. Discovery
-   └─ Find all *.script.py files in folder
-
-2. Parse Metadata
-   └─ Extract PEP 723 block → Get dependency list
-
-3. Check Environment
-   └─ UV dry-run: What's already installed?
-
-4. Resolve
-   └─ UV SAT solver: Calculate exact versions needed
-
-5. Install (if needed)
-   └─ Show modal dialog → UV installs packages
-   └─ Skip if all present
-
-6. Execute
-   └─ Create Python scope → Inject variables → Run script
-
-7. Output
-   └─ Capture print() → Display in Trace panel
+```mermaid
+flowchart LR
+    A[1. Discovery<br/>Find *.script.py files] --> B[2. Parse Metadata<br/>Extract PEP 723 block]
+    B --> C[3. Check Environment<br/>UV dry-run]
+    C --> D[4. Resolve<br/>UV SAT solver]
+    D --> E{Packages<br/>needed?}
+    E -->|Yes| F[5. Install<br/>Show dialog + UV install]
+    E -->|No| G[6. Execute<br/>Create scope + Run script]
+    F --> G
+    G --> H[7. Output<br/>Capture to Trace panel]
 ```
 
 ### Phase 2: Parse Metadata (PEP 723)
@@ -248,29 +230,18 @@ Dependencies to install: numpy==1.24.0
 
 UV's SAT solver calculates all transitive dependencies:
 
-```
-numpy>=1.24 specified
-    ↓
-numpy 1.24.0 selected (latest matching)
-    ↓
-No additional dependencies
-    ↓
-Resolution complete
-```
-
-For complex packages:
-```
-pandas==1.5.3 specified
-    ↓
-pandas requires: numpy, python-dateutil, pytz
-    ↓
-SAT solver finds compatible versions:
-  ├─ numpy 1.23.5 (compatible with pandas)
-  ├─ python-dateutil 2.8.2
-  ├─ pytz 2023.3
-  └─ six 1.16.0 (transitive dependency)
-    ↓
-All versions guaranteed compatible
+```mermaid
+flowchart TD
+    A[pandas==1.5.3 specified] --> B[pandas requires:<br/>numpy, python-dateutil, pytz]
+    B --> C[SAT solver finds<br/>compatible versions]
+    C --> D[numpy 1.23.5<br/>compatible with pandas]
+    C --> E[python-dateutil 2.8.2]
+    C --> F[pytz 2023.3]
+    C --> G[six 1.16.0<br/>transitive dependency]
+    D --> H[✅ All versions<br/>guaranteed compatible]
+    E --> H
+    F --> H
+    G --> H
 ```
 
 ### Phase 5: Install
@@ -392,10 +363,8 @@ doc = __revit__.ActiveUIDocument.Document
 import os
 script_dir = os.path.dirname(__file__)
 
-# __root__ = folder containing your scripts
-import sys
-sys.path.insert(0, __root__)
-import my_shared_module  # finds my_shared_module.py in script folder
+# Import from same folder automatically works
+from my_shared_module import some_function
 ```
 
 ### Output Redirection
@@ -470,10 +439,7 @@ print(df.groupby("Level").size())
 # dependencies = []
 # ///
 
-import sys
-sys.path.insert(0, __root__)
-
-# Import from same folder
+# Import from same folder (automatic)
 from utils import get_all_walls, export_to_csv
 
 doc = __revit__.ActiveUIDocument.Document
@@ -549,8 +515,183 @@ Two packages need incompatible versions:
 
 ---
 
+## Part 5: Python Debugging with VSCode
+
+RevitDevTool supports **live debugging** of Python scripts using VSCode's debugger via `debugpy` integration.
+
+### How It Works
+
+```
+Revit starts
+    ↓
+RevitDevTool initializes Python runtime
+    ↓
+Automatically installs debugpy
+    ↓
+Starts debugpy listener on configured port (default: 5678)
+    ↓
+VSCode attaches to the debugger
+    ↓
+Set breakpoints in your Python scripts
+    ↓
+Execute script → Debugger pauses at breakpoints
+```
+
+### Setup Steps
+
+#### 1. Configure Debug Port (Optional)
+
+Open RevitDevTool Settings and configure the debug port (default is 5678):
+
+![General Settings](images/RevitDevTool_GeneralSettings.png)
+
+The debugger status indicator appears in the Trace panel toolbar:
+- 🔴 **Red dot** - Debugger not connected
+- 🟢 **Green dot** - VSCode debugger attached
+
+#### 2. Create VSCode Launch Configuration
+
+Add this configuration to your `.vscode/launch.json`:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attach to Revit Python",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "localhost",
+        "port": 5678
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}",
+          "remoteRoot": "${workspaceFolder}"
+        }
+      ],
+      "justMyCode": false
+    }
+  ]
+}
+```
+
+#### 3. Start Debugging Session
+
+1. **Launch Revit** with RevitDevTool installed
+2. **Open your script folder** in VSCode
+3. **Set breakpoints** in your Python scripts (click left margin)
+4. **Press F5** in VSCode (or Run → Start Debugging)
+5. **Check status indicator** in Trace panel (should turn green 🟢)
+6. **Execute your script** in RevitDevTool
+7. **Debugger pauses** at breakpoints
+
+### Debugging Features
+
+**Full VSCode debugging capabilities:**
+- ✅ **Breakpoints** - Pause execution at specific lines
+- ✅ **Step through code** - Step over, step into, step out
+- ✅ **Variable inspection** - Hover to see values, watch expressions
+- ✅ **Call stack** - Navigate execution stack
+- ✅ **Debug console** - Evaluate expressions during debugging
+- ✅ **Conditional breakpoints** - Break only when condition is true
+- ✅ **Revit API inspection** - Inspect `__revit__`, `doc`, elements, etc.
+
+### Example Debugging Session
+
+**Script with breakpoint:**
+
+```python
+# /// script
+# dependencies = ["numpy"]
+# ///
+
+import numpy as np
+from Autodesk.Revit import DB
+
+doc = __revit__.ActiveUIDocument.Document
+
+# Set breakpoint on next line in VSCode
+walls = DB.FilteredElementCollector(doc).OfClass(DB.Wall).ToElements()
+
+for wall in walls:
+    # Set breakpoint here to inspect each wall
+    curve = wall.Location.Curve
+    length = curve.Length
+    print(f"Wall {wall.Id}: {length:.2f} ft")
+```
+
+**When debugger pauses:**
+- Inspect `walls` collection
+- Hover over `wall` to see properties
+- Check `curve.Length` value
+- Evaluate expressions in Debug Console: `wall.Name`, `wall.LevelId`, etc.
+
+### Debugging Workflow
+
+```mermaid
+flowchart TD
+    subgraph VSCode["VSCode (Debugger)"]
+        VS1[Set breakpoints]
+        VS2[Attach to Revit - F5]
+        VS3[Step through code]
+        VS4[Inspect variables]
+        VS1 --> VS2 --> VS3 --> VS4
+    end
+    
+    subgraph Revit["Revit + RevitDevTool"]
+        R1[Start debugpy listener on port 5678]
+        R2[Wait for VSCode to attach]
+        R3[Execute script with debugpy active]
+        R4[Pause at breakpoints]
+        R5[Send variable data to VSCode]
+        R1 --> R2 --> R3 --> R4 --> R5
+    end
+    
+    VSCode <-->|debugpy protocol| Revit
+```
+
+### Troubleshooting
+
+**Debugger won't connect:**
+- Check port 5678 is not blocked by firewall
+- Verify debugpy is installed (check Trace panel logs)
+- Restart Revit if port is in use
+- Change port in Settings if 5678 conflicts with other apps
+
+**Breakpoints not hit:**
+- Ensure VSCode is attached (green dot 🟢 in Trace panel)
+- Check `pathMappings` in launch.json matches your folder structure
+- Verify script file path is correct
+- Try `justMyCode: false` in launch.json
+
+**Variables not showing:**
+- Use Debug Console to evaluate expressions
+- Check call stack to ensure you're at correct frame
+- Some Revit API objects may show as `<PyObject>` - access properties directly
+
+### Performance Notes
+
+**Debugging overhead:**
+- Minimal impact when debugger not attached
+- Slight slowdown when stepping through code (expected)
+- No impact on production scripts (debugging is optional)
+
+**Best practices:**
+- Attach debugger only when needed
+- Remove breakpoints for production runs
+- Use conditional breakpoints for large loops
+- Detach debugger when done (Shift+F5 in VSCode)
+
+### Demo
+
+![Python Debugger Demo](images/RevitDevTool_PythonDebugger.gif)
+
+---
+
 ## See Also
 
 - **[vs pyRevit](CodeExecute-VsPyRevit.md)** - Comparison with pyRevit
 - **[Stub Generation](CodeExecute-StubGeneration.md)** - IDE autocomplete setup
-- **[.NET Runtime](CodeExecute-DotNetRuntime.md)** - C# execution mechanism
+- **[.NET Runtime](CodeExecute-DotNetExecution.md)** - C# execution mechanism

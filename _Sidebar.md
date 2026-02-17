@@ -12,12 +12,12 @@
 
 ### CodeExecute
 - [Overview](CodeExecute-Overview)
-- [Python Runtime](CodeExecute-PythonRuntime)
+- [Python Runtime](CodeExecute-PythonExecution)
+- [Python Debugging](CodeExecute-PythonDebugging)
 - [Python Ecosystems](CodeExecute-PythonEcosystems)
-- [.NET Runtime](CodeExecute-DotNetRuntime)
+- [.NET Runtime](CodeExecute-DotNetExecution)
 - [Stub Generation](CodeExecute-StubGeneration)
 - [vs pyRevit](CodeExecute-VsPyRevit)
-- [vs RevitAddinManager](CodeExecute-VsRevitAddinManager)
 
 ### Logging
 - [Overview](Logging-Overview)

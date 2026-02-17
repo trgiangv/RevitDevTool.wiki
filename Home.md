@@ -11,6 +11,7 @@
 **Essential shortcuts for rapid development:**
 - **Press `AD`** → Re-run last script + show Trace Panel
 - **Ctrl + Click** Trace Panel button → Toggle panel visibility
+- **F5 in VSCode** → Attach debugger for breakpoint debugging
 
 **Basic workflow:**
 ```
@@ -20,7 +21,20 @@
 4. Repeat steps 2-3 for rapid iteration
 ```
 
+**Debugging workflow:**
+```
+1. Set breakpoints in VSCode
+2. Press F5 → Attach to Revit Python
+3. Execute script in RevitDevTool
+4. Debugger pauses at breakpoints
+5. Inspect variables, step through code
+```
+
 **💡 Tip:** Use `AD` shortcut for rapid iteration during development!
+
+**🐛 Debug Status:** Check the indicator in Trace panel toolbar:
+- 🔴 Red dot = Debugger not connected
+- 🟢 Green dot = VSCode debugger attached
 
 ---
 
@@ -41,13 +55,14 @@ RevitDevTool consists of three modules working together to provide a complete de
 
 - Execute Python 3.13 scripts with CPython + PythonNet3
 - Automatic dependency management with PEP 723 metadata
+- **VSCode debugger integration** with breakpoints and variable inspection
 - .NET hot-reload (no temp folder copying)
 - File watcher for instant reload
 - Hierarchical tree organization
 
 **Use when:** You need to run custom scripts or commands in Revit with automatic dependency installation.
 
-**Learn more:** [CodeExecute Overview](CodeExecute-Overview.md) • [Python Runtime](CodeExecute-PythonRuntime.md)
+**Learn more:** [CodeExecute Overview](CodeExecute-Overview.md) • [Python Runtime](CodeExecute-PythonExecution.md) • [Python Debugging](CodeExecute-PythonExecution.md#part-5-python-debugging-with-vscode)
 
 ---
 
@@ -87,34 +102,22 @@ RevitDevTool consists of three modules working together to provide a complete de
 
 ![Dockable Panel](images/RevitDevTool_Dockpanel.png)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     User Interaction                         │
-│   (Execute script, visualize geometry, view logs)           │
-└─────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────┐
-│                    CodeExecute Module                        │
-│  • Discovers Python scripts and .NET assemblies             │
-│  • Manages dependencies (PEP 723)                           │
-│  • Executes code in Revit context                           │
-└─────────────────────────────────────────────────────────────┘
-                              ↓
-                    Code execution output
-                              ↓
-        ┌─────────────────────┴─────────────────────┐
-        ↓                                           ↓
-┌─────────────────────┐                  ┌──────────────────────┐
-│  Logging Module     │                  │ Visualization Module │
-│  • Captures output  │←─ Geometry? ────→│  • Renders 3D        │
-│  • Applies themes   │      Yes          │  • DirectContext3D   │
-│  • Routes to sinks  │                  │  • Buffer management │
-└─────────────────────┘                  └──────────────────────┘
-        ↓                                           ↓
-┌─────────────────────┐                  ┌──────────────────────┐
-│  Trace Panel        │                  │  3D View             │
-│  (with colors)      │                  │  (with geometry)     │
-└─────────────────────┘                  └──────────────────────┘
+```mermaid
+flowchart TD
+    UI[User Interaction<br/>Execute script, visualize geometry, view logs]
+    
+    UI --> CE[CodeExecute Module<br/>• Discovers Python scripts and .NET assemblies<br/>• Manages dependencies PEP 723<br/>• Executes code in Revit context]
+    
+    CE --> Output[Code execution output]
+    
+    Output --> Logging[Logging Module<br/>• Captures output<br/>• Applies themes<br/>• Routes to sinks]
+    
+    Output --> Viz[Visualization Module<br/>• Renders 3D<br/>• DirectContext3D<br/>• Buffer management]
+    
+    Logging <-->|Geometry?| Viz
+    
+    Logging --> TracePanel[Trace Panel<br/>with colors]
+    Viz --> View3D[3D View<br/>with geometry]
 ```
 
 ---
@@ -165,16 +168,16 @@ print("Analysis complete ✓")
 | I want to... | Go to... |
 |-------------|----------|
 | Execute a Python script | [CodeExecute Overview](CodeExecute-Overview.md) |
-| Auto-install dependencies | [Python Runtime](CodeExecute-PythonRuntime.md) |
+| Auto-install dependencies | [Python Runtime](CodeExecute-PythonExecution.md) |
+| Debug Python with VSCode | [Python Debugging](CodeExecute-PythonExecution.md#part-5-python-debugging-with-vscode) |
 | Compare Python options | [Python Ecosystems](CodeExecute-PythonEcosystems.md) |
 | See trace output with colors | [Logging Overview](Logging-Overview.md) |
 | Visualize geometry in 3D | [Visualization Overview](Visualization-Overview.md) |
 | Format JSON output | [Logging Overview](Logging-Overview.md#pretty-json-output) |
 | Use Python stack traces | [Python Stack Traces](Logging-PythonStackTraces.md) |
 | Generate type stubs | [Stub Generation](CodeExecute-StubGeneration.md) |
-| Understand hot reload | [.NET Runtime](CodeExecute-DotNetRuntime.md) |
+| Understand .NET execution | [.NET Runtime](CodeExecute-DotNetExecution.md) |
 | Compare vs pyRevit | [vs pyRevit](CodeExecute-VsPyRevit.md) |
-| Compare vs RevitAddinManager | [vs RevitAddinManager](CodeExecute-VsRevitAddinManager.md) |
 
 ---
 
@@ -187,7 +190,6 @@ print("Analysis complete ✓")
 
 ### Comparisons
 - **[vs pyRevit](CodeExecute-VsPyRevit.md)** - Python execution comparison
-- **[vs RevitAddinManager](CodeExecute-VsRevitAddinManager.md)** - Add-in development comparison
 - **[Python Ecosystems](CodeExecute-PythonEcosystems.md)** - IronPython vs CPython vs PythonNet3
 
 ### Reference
@@ -197,10 +199,10 @@ print("Analysis complete ✓")
 ## 🏗️ Architecture Documentation
 
 For developers contributing to RevitDevTool, see architecture documentation in the main repository:
-- **[Architecture Overview](../RevitDevTool/docs/README.md)**
-- **[CodeExecute Architecture](../RevitDevTool/docs/CodeExecute/architecture/)**
-- **[Logging Architecture](../RevitDevTool/docs/Logging/architecture/)**
-- **[Visualization Architecture](../RevitDevTool/docs/Visualization/architecture/)**
+- **[Architecture Overview](https://github.com/trgiangv/RevitDevTool/tree/master/docs)**
+- **[CodeExecute Architecture](https://github.com/trgiangv/RevitDevTool/tree/master/docs/CodeExecute/architecture)**
+- **[Logging Architecture](https://github.com/trgiangv/RevitDevTool/tree/master/docs/Logging/architecture)**
+- **[Visualization Architecture](https://github.com/trgiangv/RevitDevTool/tree/master/docs/Visualization/architecture)**
 
 ---
 
@@ -211,8 +213,6 @@ RevitDevTool works with multiple programming languages:
 - **C#** - Full support through .NET Trace API
 - **IronPython** - Legacy support for pyRevit/RevitPythonShell scripts
 - **Any .NET Language** - F#, VB.NET, etc.
-
-![Theme Aware](images/RevitDevTool_ThemeAware.png)
 
 ---
 
@@ -235,4 +235,4 @@ RevitDevTool works with multiple programming languages:
 
 ## 📜 License
 
-MIT License - See [LICENSE](../RevitDevTool/LICENSE) in main repository.
+MIT License - See [LICENSE](https://github.com/trgiangv/RevitDevTool/blob/master/LICENSE) in main repository.

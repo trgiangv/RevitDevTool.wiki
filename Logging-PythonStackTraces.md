@@ -410,12 +410,9 @@ The helper module is included in RevitDevTool source:
    from revit_dev_tool.trace import trace
    ```
 
-3. **Add to sys.path** (Dynamic)
-   ```python
-   import sys
-   sys.path.insert(0, r'C:\path\to\RevitDevTool\source\RevitDevTool\Logging\Python')
-   from trace import trace
-   ```
+3. **Copy to your script folder**
+   - Copy `trace.py` to the same folder as your scripts
+   - Import directly: `from trace import trace`
 
 ---
 
@@ -562,7 +559,7 @@ for i, element in enumerate(elements):
 
 - [Logging Overview](Logging-Overview.md) - General logging features
 - [Color Keywords](Logging-ColorKeywords.md) - Automatic log level detection  
-- [Python Runtime](https://github.com/trgiangv/RevitDevTool/wiki/CodeExecute-PythonRuntime) - Python integration details
+- [Python Runtime](https://github.com/trgiangv/RevitDevTool/wiki/CodeExecute-PythonExecution) - Python integration details
 
 ---
 

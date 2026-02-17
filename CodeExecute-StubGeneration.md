@@ -94,15 +94,6 @@ Generator reads assembly metadata:
 - Parameter types and return types
 - XML documentation from DLL
 
-```csharp
-// From StubBuilder.cs
-foreach (var exportedType in assembly.GetExportedTypes())
-{
-    if (!exportedType.IsVisible) continue;
-    PythonTypes.AddDependency(exportedType);
-}
-```
-
 ### Output: Python Stubs
 
 Generates `.pyi` files (stub files):
@@ -151,11 +142,6 @@ class FilteredElementCollector:
 - Method descriptions from DLL XML docs
 - Docstrings in generated stubs
 - IDE shows full documentation
-
-```csharp
-// From XmlDocProvider.cs
-docProvider.AddAssembly(assembly);  // Loads XML docs from DLL
-```
 
 ---
 
@@ -356,5 +342,5 @@ result = collector.where_passes_filter(filter)
 ---
 
 **See Also:**
-- [Python Runtime](CodeExecute-PythonRuntime.md) - Python.NET integration
+- [Python Runtime](CodeExecute-PythonExecution.md) - Python.NET integration
 - [vs pyRevit](CodeExecute-VsPyRevit.md) - Comparison with pyRevit (which has no stub generation)

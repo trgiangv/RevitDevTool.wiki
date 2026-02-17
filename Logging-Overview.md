@@ -11,16 +11,19 @@ The Logging module captures all trace output from your Revit applications and di
 ## What It Does
 
 ### 📊 Real-Time Trace Logging
+
 Watch all `Trace.TraceInformation()`, `Trace.TraceWarning()`, and `Trace.TraceError()` calls appear instantly with color-coded severity levels.
 
 ![Stack Trace Demo](images/RevitDevTool_StackTrace.gif)
 
 ### 📁 External File Logging
+
 Export logs to plain text (.log) or JSON (.json) for persistent storage, auditing, or AI-assisted development workflows.
 
 ![File Logging](images/RevitDevTool_FileLogging.gif)
 
 ### 🚀 Auto-Open Floating Window
+
 The trace window automatically opens when events occur and no document is open, helping catch startup issues and initialization problems.
 
 ![Auto Floating](images/RevitDevTool_AutoFloating.gif)
@@ -30,15 +33,19 @@ The trace window automatically opens when events occur and no document is open, 
 ## Getting Started
 
 ### 1. Open Trace Panel
-Click the **"Trace Panel"** button in Revit's External Tools ribbon to show/hide the dockable panel.
+
+Ctrl + Click the **"Trace Panel"** button in Revit's External Tools ribbon to show/hide the dockable panel.
 
 ### 2. Enable Logging
+
 Open the Trace Log panel and ensure the logger is **enabled** (toggle Start/Stop Listener if needed).
 
 ### 3. Configure Log Level
+
 Select your desired minimum log level (Debug, Information, Warning, Error, Fatal).
 
 ### 4. Start Logging
+
 Use Trace methods in your code - output appears instantly in the panel.
 
 ---
@@ -107,26 +114,32 @@ print("[ERROR] Processing failed")
 ## Features
 
 ### Real-Time Logging
+
 - Configurable log levels (Debug, Information, Warning, Error, Fatal)
 - Color-coded output for easy identification
 - Auto-start listening on Revit startup
 - Cascadia Mono font for better readability
 
 ### Console Redirection
+
 - Captures `Console.WriteLine()` output
 - Python `print()` statements automatically redirected
 - No need to change existing code
 
 ### Keyword Detection
+
 Automatically detects log levels from message content - see [Color Keywords](Logging-ColorKeywords.md)
 
 ### Pretty JSON Output
+
 Enable in settings to automatically format complex objects as indented JSON - see [Pretty JSON Example](#pretty-json-output)
 
 ### Python Stack Traces
+
 Full stack trace support for Python/pyRevit scripts - see [Python Stack Traces](Logging-PythonStackTraces.md)
 
 ### Geometry Visualization Integration
+
 Log geometry objects directly - they appear in 3D view - see [Visualization](Visualization-Overview.md)
 
 ---
@@ -136,12 +149,14 @@ Log geometry objects directly - they appear in 3D view - see [Visualization](Vis
 > **For Trace Geometry or Pretty JSON**, you must use `Trace` methods that accept `object` parameters directly (not string formatting).
 
 **Supported for both Trace Geometry and Pretty JSON:**
+
 - `Trace.Write(object value)`
 - `Trace.WriteLine(object value)`
 - `Trace.WriteIf(bool condition, object value)`
 - `Trace.WriteLineIf(bool condition, object value)`
 
 **Supported for Pretty JSON only:**
+
 - `Trace.Write(object value, string category)`
 - `Trace.WriteLine(object value, string category)`
 - `Trace.WriteIf(bool condition, object value, string category)`
@@ -177,6 +192,7 @@ Trace.WriteLine(auditLog);  // Formatted JSON when Pretty JSON is enabled
 ```
 
 **Output:**
+
 ```json
 {
   "EventId": "a1b2c3d4-...",
@@ -231,5 +247,6 @@ Trace.WriteLine(auditLog);  // Formatted JSON when Pretty JSON is enabled
 ## Examples
 
 See demo scripts:
+
 - [Log.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/Log.cs) - C# logging examples
 - [logging_format_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py) - Python logging examples
