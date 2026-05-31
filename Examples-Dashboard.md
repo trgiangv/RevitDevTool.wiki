@@ -1,7 +1,7 @@
 # Example: BIM Dashboard with WebView2
 
 **Demo:** Production-grade dashboard with React + TypeScript UI
-**Script:** [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)
+**Script:** [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/dashboard_script.py)
 **Time:** 5-10 minutes (first run with dependency installation)
 
 ![Python Dashboard](images/RevitDevTool_PythonDashboard.png)
@@ -79,7 +79,7 @@ if __name__ == "__main__":
 
 **What happens:**
 
-1. UV auto-installs dependencies (first run only)
+1. RevitDevTool prepares dependencies (first run only)
 2. Imports orchestrator from `revit_dashboard` package
 3. Launches dashboard workflow
 
@@ -93,7 +93,7 @@ def collect_model_elements(doc):
     """Extract all elements with properties."""
     collector = FilteredElementCollector(doc)
     elements = []
-  
+
     for el in collector.WhereElementIsNotElementType():
         try:
             elements.append({
@@ -107,7 +107,7 @@ def collect_model_elements(doc):
             })
         except:
             continue
-  
+
     return elements
 ```
 
@@ -128,19 +128,19 @@ import numpy as np
 
 def build_dashboard_payload(rows, filters, model_info, warnings, heavy_families):
     """Transform raw data into analytics payload."""
-  
+
     # Convert to Polars DataFrame for fast analytics
     df = pl.DataFrame(rows)
-  
+
     # Apply filters if provided
     if filters:
         df = apply_filters(df, filters)
-  
+
     # Compute statistics
     category_counts = df.group_by("category").count()
     family_distribution = df.group_by("family").count()
     level_breakdown = df.group_by("level").count()
-  
+
     # Build payload for frontend
     return {
         "model_info": model_info,
@@ -179,7 +179,7 @@ DEV_MODE = False  # Set to True for hot reload development
 
 def show_dashboard(payload, handler_factory):
     """Launch WebView2 window with React app."""
-  
+
     if DEV_MODE:
         # Development: Connect to Vite dev server (hot reload)
         url = "http://localhost:5173"
@@ -187,22 +187,22 @@ def show_dashboard(payload, handler_factory):
         # Production: Load built files from dist/
         html_path = get_dist_index_html()
         url = f"file:///{html_path}"
-  
+
     # Create window with bridge
     window = WebViewWindow(url)
-  
+
     # Inject payload when ready
     def on_ready():
         window.inject_payload(payload)
-  
+
     # Setup message handlers
     router = MessageRouter(window)
     dispatcher = RevitActionDispatcher()
     handlers = handler_factory(router, dispatcher)
-  
+
     for event_type, handler in handlers.items():
         router.on(event_type, handler)
-  
+
     window.show()
 ```
 
@@ -242,7 +242,7 @@ export class BridgeClient {
       payload
     });
   }
-  
+
   on(type: string, handler: (payload: any) => void) {
     // Receive from Python
     window.addEventListener('message', (event) => {
@@ -288,17 +288,17 @@ bridge.on('bim-export-result', (result) => {
 class RevitApiHandler:
     def handle(self, method, params):
         """Execute Revit API actions (thread-safe)."""
-      
+
         if method == "select_elements":
             element_ids = params.get("ids", [])
             self._select_in_revit(element_ids)
             return {"ok": True}
-      
+
         elif method == "zoom_to_elements":
             element_ids = params.get("ids", [])
             self._zoom_to_elements(element_ids)
             return {"ok": True}
-      
+
         elif method == "refresh_data":
             # Re-collect from Revit
             payload = self.refresh_callback()
@@ -336,12 +336,12 @@ export function DashboardProvider({ children }) {
   const [payload, setPayload] = useState<Payload | null>(null);
   const [filters, setFilters] = useState<Filters>({});
   const [selection, setSelection] = useState<number[]>([]);
-  
+
   // Auto-sync with Python backend
   useEffect(() => {
     bridge.on('payload-update', setPayload);
   }, []);
-  
+
   return (
     <DashboardContext.Provider value={{
       payload, filters, selection,
@@ -403,7 +403,7 @@ export function DashboardProvider({ children }) {
 
 **Use pre-built UI - no setup required:**
 
-1. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
+1. **Load** folder: `Samples/PythonDemo/commands/`
 2. **Execute** `dashboard_script.py`
 3. **Wait** for data collection (~2-5 seconds)
 4. **Explore** multi-page dashboard
@@ -431,14 +431,14 @@ The dashboard uses pre-built files from `revit_dashboard_ui/dist/` - no Node.js 
 
 1. **Navigate to frontend folder:**
    ```bash
-   cd source/RevitDevTool.PythonDemo/revit_dashboard_ui
+   cd Samples/PythonDemo/revit_dashboard_ui
    ```
 
 2. **Install dependencies:**
    ```bash
    npm install
    ```
-   
+
    This installs all required packages (~5 minutes first time):
    - React 19, TypeScript
    - Semi Design, Radix UI
@@ -449,17 +449,17 @@ The dashboard uses pre-built files from `revit_dashboard_ui/dist/` - no Node.js 
    ```bash
    npm run dev
    ```
-   
+
    You should see:
    ```
    VITE v7.3.1  ready in 1234 ms
-   
+
    ➜  Local:   http://localhost:5173/
    ➜  Network: use --host to expose
    ```
 
 4. **Enable dev mode in Python:**
-   
+
    Edit `revit_dashboard/presentation/webview_host.py`:
    ```python
    DEV_MODE = True  # Change from False to True
@@ -513,8 +513,8 @@ This creates optimized files in `dist/` folder. Set `DEV_MODE = False` to use th
 
 **Full source:**
 
-- Python: [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)
-- Frontend: [`revit_dashboard_ui/`](https://github.com/trgiangv/RevitDevTool/tree/master/source/RevitDevTool.PythonDemo/revit_dashboard_ui)
+- Python: [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/dashboard_script.py)
+- Frontend: [`revit_dashboard_ui/`](https://github.com/trgiangv/RevitDevTool/tree/master/Samples/PythonDemo/revit_dashboard_ui)
 
 ---
 
@@ -607,6 +607,6 @@ RevitDevTool.PythonDemo/
 
 ## Related Examples
 
-- **Data analysis** → [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)
-- **Logging** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)
-- **Visualization** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
+- **Data analysis** → [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/data_analysis_script.py)
+- **Logging** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_format_script.py)
+- **Visualization** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py)

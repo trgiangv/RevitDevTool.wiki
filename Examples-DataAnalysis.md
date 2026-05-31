@@ -1,7 +1,7 @@
 # Example: Data Analysis with Polars
 
-**Demo:** Collect Revit data → Analyze with Polars → Visualize results  
-**Script:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)  
+**Demo:** Collect Revit data → Analyze with Polars → Visualize results
+**Script:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/data_analysis_script.py)
 **Time:** 2-3 minutes
 
 ---
@@ -9,8 +9,8 @@
 ## What It Does
 
 Complete workflow combining all three modules:
-1. **CodeExecute** - Auto-install Polars via PEP 723
-2. **Logging** - Structured output with syntax highlighting  
+1. **Code Execution** - Auto-install Polars via PEP 723
+2. **Logging** - Structured output with syntax highlighting
 3. **Visualization** - Display outliers in 3D view
 
 ---
@@ -26,8 +26,8 @@ Complete workflow combining all three modules:
 ```
 
 **When you click Execute:**
-- CodeExecute checks if `polars` is installed
-- If missing, UV resolver installs it automatically (~5 seconds)
+- Code Execution checks if `polars` is installed
+- If missing, Pixi-first dependency resolver installs it automatically (~5 seconds)
 - Script runs with full access to Polars DataFrame API
 
 ---
@@ -116,18 +116,18 @@ for wall in outlier_walls:
 ## Try It Yourself
 
 1. **Open** RevitDevTool panel
-2. **Navigate** to CodeExecute tab
-3. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
+2. **Navigate** to Code Execution tab
+3. **Load** folder: `Samples/PythonDemo/commands/`
 4. **Click** `data_analysis_script.py`
 5. **Watch** dependencies install (first run only)
 6. **See** results in Trace Panel + 3D view
 
-**Full source:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)
+**Full source:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/data_analysis_script.py)
 
 ---
 
 ## Related Examples
 
-- **Logging tests** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)
-- **Visualization tests** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
-- **Dashboard UI** → [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)
+- **Logging tests** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_format_script.py)
+- **Visualization tests** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py)
+- **Dashboard UI** → [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/dashboard_script.py)

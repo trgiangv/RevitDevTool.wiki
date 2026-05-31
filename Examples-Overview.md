@@ -2,7 +2,7 @@
 
 Practical examples demonstrating RevitDevTool's three core modules.
 
-**Location:** [`source/RevitDevTool.PythonDemo/commands/`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/)
+**Location:** [`Samples/PythonDemo/commands/`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/)
 
 ![Python Demo](images/RevitDevTool_PythonDemo.gif)
 
@@ -13,7 +13,7 @@ Practical examples demonstrating RevitDevTool's three core modules.
 ### [Data Analysis with Polars](Examples-DataAnalysis.md)
 Collect Revit data → Analyze with Polars → Visualize outliers
 
-**Script:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)  
+**Script:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/data_analysis_script.py)
 **Features:**
 - PEP 723 dependency management
 - DataFrame statistical analysis
@@ -26,13 +26,13 @@ Collect Revit data → Analyze with Polars → Visualize outliers
 ### [Logging & Syntax Highlighting](Examples-LoggingFormat.md)
 Test log formatting, colors, and structured output
 
-**Script:** [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)  
+**Script:** [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_format_script.py)
 **Features:**
 - Log level detection (INFO, WARN, ERROR)
 - Pretty JSON formatting
 - Exception stack traces
 
-### [Batch Logging Performance](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_batch_script.py)
+### [Batch Logging Performance](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_batch_script.py)
 Stress test with 10,000+ messages
 
 **Features:**
@@ -47,13 +47,13 @@ Stress test with 10,000+ messages
 ### [Curve Visualization](Examples-VisualizationCurves.md)
 Pick edges and visualize curves in 3D
 
-**Script:** [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)  
+**Script:** [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py)
 **Features:**
 - Edge picking
 - Wall location curves
 - Generated geometry (lines, arcs, splines)
 
-### [XYZ Point Visualization](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py)
+### [XYZ Point Visualization](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_xyz_script.py)
 Display points and point grids
 
 **Features:**
@@ -61,7 +61,7 @@ Display points and point grids
 - Point grid generation
 - 3D point clouds
 
-### [Solid Visualization](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py)
+### [Solid Visualization](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_solid_script.py)
 Display solids, faces, and bounding boxes
 
 **Features:**
@@ -76,27 +76,27 @@ Display solids, faces, and bounding boxes
 ### [Dashboard with WebView2](Examples-Dashboard.md)
 Full-featured dashboard with web UI
 
-**Script:** [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)  
+**Script:** [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/dashboard_script.py)
 **Features:**
 - WebView2 UI (HTML/CSS/JS)
 - Analytics with Polars/NumPy
 - Excel export with OpenPyXL
 - Backend ↔ Frontend communication
 
-### [Modeless Window](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/modeless_script.py)
+### [Modeless Window](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/modeless_script.py)
 Persistent modeless dialog example
 
 ---
 
 ## 🧪 Scientific Computing
 
-### [Machine Learning](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/sklearn_script.py)
+### [Machine Learning](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/sklearn_script.py)
 scikit-learn integration
 
-### [Geometric Operations](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/shapely_script.py)
+### [Geometric Operations](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/shapely_script.py)
 Shapely 2D geometry
 
-### [3D Mesh Processing](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/trimesh_script.py)
+### [3D Mesh Processing](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/trimesh_script.py)
 trimesh 3D operations
 
 ---
@@ -104,8 +104,8 @@ trimesh 3D operations
 ## 🏃 Quick Start
 
 1. **Open** RevitDevTool panel
-2. **Navigate** to CodeExecute tab
-3. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
+2. **Navigate** to Code Execution tab
+3. **Load** folder: `Samples/PythonDemo/commands/`
 4. **Click** any script to execute
 5. **Watch** dependencies install automatically (first run)
 
@@ -113,6 +113,6 @@ trimesh 3D operations
 
 ## 📖 Documentation
 
-- **[CodeExecute](CodeExecute-Overview.md)** - Script execution & dependencies
+- **[Code Execution](Execution-Overview)** - Script execution & dependencies
 - **[Logging](Logging-Overview.md)** - Output & formatting
 - **[Visualization](Visualization-Overview.md)** - 3D geometry display

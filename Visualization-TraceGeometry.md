@@ -9,7 +9,7 @@ The Geometry Visualization system allows you to display transient geometry direc
 ## Supported Geometry Types
 
 - **Faces** - Surface geometry from Revit elements
-- **Curves** - Lines, arcs, splines, and complex curve geometry  
+- **Curves** - Lines, arcs, splines, and complex curve geometry
 - **Solids** - 3D solid geometry with volume
 - **Meshes** - Triangulated mesh geometry
 - **Points (XYZ)** - Individual points or point collections
@@ -116,16 +116,16 @@ Trace.Write(point)
 See complete working examples in the repository:
 
 **C# Examples:**
-- [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs) - Lines, arcs, curves
-- [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/SolidVisualization.cs) - 3D solids
-- [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/FaceVisualization.cs) - Faces and surfaces
-- [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/MeshVisualization.cs) - Mesh geometry
-- [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/XYZVisualization.cs) - Points and axes
+- [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/CurveVisualization.cs) - Lines, arcs, curves
+- [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/SolidVisualization.cs) - 3D solids
+- [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/FaceVisualization.cs) - Faces and surfaces
+- [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/MeshVisualization.cs) - Mesh geometry
+- [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/XYZVisualization.cs) - Points and axes
 
 **Python Examples:**
-- [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py) - Curve visualization
-- [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py) - Solid visualization
-- [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py) - Point visualization
+- [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py) - Curve visualization
+- [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_solid_script.py) - Solid visualization
+- [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_xyz_script.py) - Point visualization
 
 ---
 

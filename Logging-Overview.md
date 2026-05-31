@@ -61,7 +61,7 @@ using System.Diagnostics;
 Trace.TraceInformation("Application started successfully");
 Trace.TraceInformation("Processed {0} items in {1}ms", items.Count, stopwatch.ElapsedMilliseconds);
 
-// Warning logging  
+// Warning logging
 Trace.TraceWarning("Element not found, using default values");
 
 // Error logging
@@ -133,10 +133,6 @@ Automatically detects log levels from message content - see [Color Keywords](Log
 ### Pretty JSON Output
 
 Enable in settings to automatically format complex objects as indented JSON - see [Pretty JSON Example](#pretty-json-output)
-
-### Python Stack Traces
-
-Full stack trace support for Python/pyRevit scripts - see [Python Stack Traces](Logging-PythonStackTraces.md)
 
 ### Geometry Visualization Integration
 
@@ -212,7 +208,6 @@ Trace.WriteLine(auditLog);  // Formatted JSON when Pretty JSON is enabled
 ## Advanced Topics
 
 - **[Color Keywords](Logging-ColorKeywords.md)** - Automatic log level detection from message content
-- **[Python Stack Traces](Logging-PythonStackTraces.md)** - Enhanced Python error formatting
 - **[Geometry Visualization](Visualization-Overview.md)** - Display geometry from trace logs
 
 ---
@@ -248,5 +243,5 @@ Trace.WriteLine(auditLog);  // Formatted JSON when Pretty JSON is enabled
 
 See demo scripts:
 
-- [Log.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/Log.cs) - C# logging examples
-- [logging_format_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py) - Python logging examples
+- [Log.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/Log.cs) - C# logging examples
+- [logging_format_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_format_script.py) - Python logging examples

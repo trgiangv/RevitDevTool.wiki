@@ -22,7 +22,7 @@ Display Revit geometry (curves, faces, solids, meshes, points, bounding boxes) d
 
 ### Python: Visualize Geometry
 
-See [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py):
+See [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py):
 
 ```python
 from Autodesk.Revit.DB import Line, XYZ
@@ -38,13 +38,13 @@ print(line)
 ```
 
 **More examples:**
-- [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py) - Point visualization
-- [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py) - Curve and edge visualization
-- [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py) - Solid and face visualization
+- [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_xyz_script.py) - Point visualization
+- [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py) - Curve and edge visualization
+- [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_solid_script.py) - Solid and face visualization
 
 ### C#: Visualize with TraceGeometry
 
-See [RevitDevTool.DotnetDemo/CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs):
+See [Samples/CSharpDemo/CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/CurveVisualization.cs):
 
 ```csharp
 using Autodesk.Revit.DB;
@@ -60,11 +60,11 @@ TraceGeometry.Show(line);
 ```
 
 **More examples:**
-- [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/XYZVisualization.cs) - Point visualization
-- [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs) - Curve visualization
-- [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/SolidVisualization.cs) - Solid visualization
-- [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/FaceVisualization.cs) - Face visualization
-- [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/MeshVisualization.cs) - Mesh visualization
+- [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/XYZVisualization.cs) - Point visualization
+- [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/CurveVisualization.cs) - Curve visualization
+- [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/SolidVisualization.cs) - Solid visualization
+- [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/FaceVisualization.cs) - Face visualization
+- [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/MeshVisualization.cs) - Mesh visualization
 
 ---
 
@@ -147,8 +147,8 @@ See: [Complete Geometry Types Reference](Visualization-GeometryTypes.md)
 - **Path Visualization** - Show circulation paths, piping routes, duct runs
 
 **See complete examples:**
-- Python: [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
-- C#: [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs)
+- Python: [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py)
+- C#: [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/CurveVisualization.cs)
 
 ---
 
@@ -184,11 +184,11 @@ For developers extending the visualization system:
 ## 📖 Related Modules
 
 - [Logging Module](Logging-Overview.md) - Trace capture and output
-- [CodeExecute Module](CodeExecute-Overview.md) - Code execution framework
+- [Code Execution](Execution-Overview) - Code execution framework
 - [Home](Home.md) - Main documentation hub
 
 ---
 
-**Rendering:** DirectContext3D (hardware-accelerated)  
-**Performance:** Real-time (60 FPS)  
-**Revit Support:** 2022-2026
+**Rendering:** DirectContext3D (hardware-accelerated)
+**Performance:** Real-time (60 FPS)
+**Revit Support:** 2022-2027

@@ -9,8 +9,8 @@ Quick reference for geometry types supported by the visualization system.
 RevitDevTool can visualize all standard Revit geometry types directly in 3D views. Simply print the geometry object (Python) or use `TraceGeometry.Show()` (C#).
 
 **See complete examples:**
-- **Python**: [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py), [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py), [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py)
-- **C#**: [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs), [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/SolidVisualization.cs), [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/FaceVisualization.cs), [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/MeshVisualization.cs), [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/XYZVisualization.cs)
+- **Python**: [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py), [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_solid_script.py), [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_xyz_script.py)
+- **C#**: [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/CurveVisualization.cs), [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/SolidVisualization.cs), [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/FaceVisualization.cs), [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/MeshVisualization.cs), [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/XYZVisualization.cs)
 
 ---
 
@@ -19,7 +19,7 @@ RevitDevTool can visualize all standard Revit geometry types directly in 3D view
 **Supported Types:**
 - **Line** - Straight line segments
 - **Arc** - Circular arcs
-- **Ellipse** - Elliptical arcs  
+- **Ellipse** - Elliptical arcs
 - **NurbSpline** - NURBS splines
 - **HermiteSpline** - Hermite splines
 - **CurveLoop** - Closed curve loops
@@ -34,7 +34,7 @@ from Autodesk.Revit.DB import Line, Arc, XYZ
 line = Line.CreateBound(XYZ(0, 0, 0), XYZ(10, 0, 0))
 print(line)
 
-# Arc  
+# Arc
 arc = Arc.Create(XYZ(0, 0, 0), 5, 0, 3.14, XYZ.BasisX, XYZ.BasisY)
 print(arc)
 ```
@@ -51,7 +51,7 @@ var arc = Arc.Create(XYZ.Zero, 5, 0, Math.PI, XYZ.BasisX, XYZ.BasisY);
 TraceGeometry.Show(arc);
 ```
 
-**See:** [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/CurveVisualization.cs), [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
+**See:** [CurveVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/CurveVisualization.cs), [visualization_curve_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py)
 
 ---
 
@@ -94,7 +94,7 @@ foreach (var geoObj in geometry)
 }
 ```
 
-**See:** [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/FaceVisualization.cs)
+**See:** [FaceVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/FaceVisualization.cs)
 
 ---
 
@@ -130,7 +130,7 @@ foreach (var geoObj in geometry)
 }
 ```
 
-**See:** [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/SolidVisualization.cs), [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_solid_script.py)
+**See:** [SolidVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/SolidVisualization.cs), [visualization_solid_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_solid_script.py)
 
 ---
 
@@ -166,7 +166,7 @@ foreach (var geoObj in geometry)
 }
 ```
 
-**See:** [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/MeshVisualization.cs)
+**See:** [MeshVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/MeshVisualization.cs)
 
 ---
 
@@ -201,11 +201,11 @@ var point = new XYZ(10, 20, 5);
 TraceGeometry.Show(point);
 
 // Multiple points
-var points = new List<XYZ> 
-{ 
-    XYZ.Zero, 
-    new XYZ(10, 0, 0), 
-    new XYZ(10, 10, 0) 
+var points = new List<XYZ>
+{
+    XYZ.Zero,
+    new XYZ(10, 0, 0),
+    new XYZ(10, 10, 0)
 };
 
 foreach (var pt in points)
@@ -214,7 +214,7 @@ foreach (var pt in points)
 }
 ```
 
-**See:** [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.DotnetDemo/XYZVisualization.cs), [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_xyz_script.py)
+**See:** [XYZVisualization.cs](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/CSharpDemo/XYZVisualization.cs), [visualization_xyz_script.py](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_xyz_script.py)
 
 ---
 

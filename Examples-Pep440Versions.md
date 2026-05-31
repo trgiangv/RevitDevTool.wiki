@@ -62,7 +62,7 @@ Installs any version except the specified one.
 # ///
 ```
 
-Matches: 3.1.1, 3.2, 3.5, 4.0, etc.  
+Matches: 3.1.1, 3.2, 3.5, 4.0, etc.
 Doesn't match: 3.0, 3.1.0
 
 ---
@@ -77,7 +77,7 @@ Doesn't match: 3.0, 3.1.0
 # ///
 ```
 
-Matches: 1.0, 1.5, 1.9.9  
+Matches: 1.0, 1.5, 1.9.9
 Doesn't match: 2.0.0, 2.1
 
 ---
@@ -92,7 +92,7 @@ Doesn't match: 2.0.0, 2.1
 # ///
 ```
 
-Matches: 1.0, 1.1, 2.0, 10.0  
+Matches: 1.0, 1.1, 2.0, 10.0
 Doesn't match: 0.9.9
 
 **Common use:** "Requires at least this version"
@@ -109,7 +109,7 @@ Doesn't match: 0.9.9
 # ///
 ```
 
-Matches: 1.13, 1.12, 1.0, 0.5  
+Matches: 1.13, 1.12, 1.0, 0.5
 Doesn't match: 1.13.1, 2.0
 
 ---
@@ -126,7 +126,7 @@ Doesn't match: 1.13.1, 2.0
 # ///
 ```
 
-Matches: 1.5.0, 1.5.3, 1.9.9  
+Matches: 1.5.0, 1.5.3, 1.9.9
 Doesn't match: 1.4.9, 2.0.0
 
 **Pattern:** `>=MIN,<MAX` is very common for compatibility ranges.
@@ -141,7 +141,7 @@ Doesn't match: 1.4.9, 2.0.0
 # ///
 ```
 
-Matches: 1.4.0, 1.6.0, 2.0  
+Matches: 1.4.0, 1.6.0, 2.0
 Doesn't match: 1.0.0, 1.5.0
 
 ---
@@ -162,7 +162,7 @@ The "compatible release" specifier is useful for minor version updates.
 
 **Meaning:** X.y where y can be any number, but X cannot change.
 
-Matches: 2.0, 2.1, 2.99  
+Matches: 2.0, 2.1, 2.99
 Doesn't match: 1.9, 3.0
 
 ### Pattern: `~=X.Y.Z`
@@ -177,7 +177,7 @@ Doesn't match: 1.9, 3.0
 
 **Meaning:** X.Y.z where z can be any number, but X.Y cannot change.
 
-Matches: 1.24.0, 1.24.1, 1.24.999  
+Matches: 1.24.0, 1.24.1, 1.24.999
 Doesn't match: 1.23.9, 1.25.0
 
 ### When to Use ~=
@@ -207,7 +207,7 @@ Doesn't match: 1.23.9, 1.25.0
 
 Python versions follow PEP 440:
 - `a` = alpha
-- `b` = beta  
+- `b` = beta
 - `rc` = release candidate
 
 ### Post Releases
@@ -366,21 +366,21 @@ Industry standard version available?
 
 ---
 
-## How UV(Resolver Uses These
+## How The Resolver Uses These
 
 ```
 Your PEP 723:
 dependencies = ["pandas~=1.5.0", "numpy>=1.24,<2.0"]
             ↓
-UV reads specifiers
+Pixi reads specifiers from script metadata
             ↓
-Queries PyPI for matching versions
+Queries conda-forge + PyPI for matching versions
             ↓
-Resolves conflicts (uses SAT solver)
+Resolves conflicts (SAT solver)
             ↓
 Selects: pandas 1.5.3, numpy 1.24.0
             ↓
-Installs
+Installs into managed environment
 ```
 
 ---
@@ -398,8 +398,8 @@ Installs
 
 ```bash
 # Try installing
-uv pip install "pandas==1.5.3"  # Exact
-uv pip install "pandas~=1.5.0"  # Range
+pip install "pandas==1.5.3"  # Exact
+pip install "pandas~=1.5.0"  # Range
 ```
 
 ### See installed version

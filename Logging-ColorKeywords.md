@@ -286,4 +286,4 @@ Trace.WriteLine("Analysis completed")  # → Info
 ## Related Topics
 
 - [Logging Overview](Logging-Overview.md) - Main logging documentation
-- [Python Stack Traces](Logging-PythonStackTraces.md) - Enhanced Python error formatting
+- [Logging Overview](Logging-Overview) - Logging system overview

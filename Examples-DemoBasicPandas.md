@@ -1,7 +1,7 @@
 # Example: Data Analysis with Polars
 
-**Demo:** Collect Revit data → Analyze with Polars → Visualize results  
-**Script:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)  
+**Demo:** Collect Revit data → Analyze with Polars → Visualize results
+**Script:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/data_analysis_script.py)
 **Time:** 2-3 minutes
 
 ---
@@ -9,7 +9,7 @@
 ## What It Does
 
 Complete workflow combining all three modules:
-1. **CodeExecute** - Auto-install Polars via PEP 723
+1. **Code Execution** - Auto-install Polars via PEP 723
 2. **Logging** - Structured output with syntax highlighting
 3. **Visualization** - Display outliers in 3D view
 
@@ -26,8 +26,8 @@ Complete workflow combining all three modules:
 ```
 
 **When you click Execute:**
-- CodeExecute checks if `polars` is installed
-- If missing, UV resolver installs it automatically (~5 seconds)
+- Code Execution checks if `polars` is installed
+- If missing, Pixi-first dependency resolver installs it automatically (~5 seconds)
 - Script runs with full access to Polars DataFrame API
 
 ---
@@ -116,21 +116,21 @@ for wall in outlier_walls:
 ## Try It Yourself
 
 1. **Open** RevitDevTool panel
-2. **Navigate** to CodeExecute tab
-3. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
+2. **Navigate** to Code Execution tab
+3. **Load** folder: `Samples/PythonDemo/commands/`
 4. **Click** `data_analysis_script.py`
 5. **Watch** dependencies install (first run only)
 6. **See** results in Trace Panel + 3D view
 
-**Full source:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)
+**Full source:** [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/data_analysis_script.py)
 
 ---
 
 ## Related Examples
 
-- **Logging tests** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)
-- **Visualization tests** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/visualization_curve_script.py)
-- **Dashboard UI** → [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/dashboard_script.py)
+- **Logging tests** → [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_format_script.py)
+- **Visualization tests** → [`visualization_curve_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/visualization_curve_script.py)
+- **Dashboard UI** → [`dashboard_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/dashboard_script.py)
 
 ---
 
@@ -186,11 +186,11 @@ for wall in all_elements:
         wall_type = wall.WallType
         width = wall_type.Width  # In feet
         height = None
-        
+
         # Try to get height
         if hasattr(wall, "Height"):
             height = wall.Height
-        
+
         # Convert to feet
         wall_data.append({
             "Id": wall.Id.IntegerValue,
@@ -265,22 +265,22 @@ When you run `wall_analysis_script.py` in RevitDevTool, you'll see this in the *
 [INFO] WALL ANALYSIS SCRIPT
 [INFO] ============================================================
 
-[INFO] 
+[INFO]
 [INFO] 1. Opening document: MyProject.rvt
 
-[INFO] 
+[INFO]
 [INFO] 2. Collecting walls from model...
 [INFO]    Found 47 walls
 
-[INFO] 
+[INFO]
 [INFO] 3. Extracting wall properties...
 [INFO]    Extracted data for 47 walls
 
-[INFO] 
+[INFO]
 [INFO] 4. Creating DataFrame...
 [INFO]    DataFrame shape: 47 rows, 7 columns
 
-[INFO] 
+[INFO]
 [INFO] 5. ANALYSIS: Walls by Level
 [INFO]    ----------------------------------------
 [INFO]    Level        Count
@@ -290,7 +290,7 @@ When you run `wall_analysis_script.py` in RevitDevTool, you'll see this in the *
 [INFO]    Roof             6
 [INFO]    Total: 47 walls
 
-[INFO] 
+[INFO]
 [INFO] 6. ANALYSIS: Average Thickness by Type
 [INFO]    ----------------------------------------
 [INFO]             Count  Avg_Thickness_in  Min_Thickness_in  Max_Thickness_in
@@ -299,7 +299,7 @@ When you run `wall_analysis_script.py` in RevitDevTool, you'll see this in the *
 [INFO]    Curtain    12             6.25              6.25               6.25
 [INFO]    Shear       2            20.00             20.00              20.00
 
-[INFO] 
+[INFO]
 [INFO] 7. STATISTICS: All Walls
 [INFO]    ----------------------------------------
 [INFO]           Height_ft  Thickness_in
@@ -312,7 +312,7 @@ When you run `wall_analysis_script.py` in RevitDevTool, you'll see this in the *
 [INFO]    75%         15.00          12.00
 [INFO]    max         15.00          20.00
 
-[INFO] 
+[INFO]
 [INFO] 8. TOP 5 MOST COMMON TYPES
 [INFO]    ----------------------------------------
 [INFO]    1. Interior: 18 (38.3%)
@@ -320,7 +320,7 @@ When you run `wall_analysis_script.py` in RevitDevTool, you'll see this in the *
 [INFO]    3. Curtain: 12 (25.5%)
 [INFO]    4. Shear: 2 (4.3%)
 
-[INFO] 
+[INFO]
 [INFO] ============================================================
 [INFO] SUMMARY
 [INFO] ============================================================
@@ -340,7 +340,7 @@ When you run `wall_analysis_script.py` in RevitDevTool, you'll see this in the *
 ### Phase 0: Discovery
 
 ```
-CodeExecute scans project folder
+Code Execution scans project folder
 └─ Finds: wall_analysis_script.py
 └─ Creates ExecuteNode in tree
 ```
@@ -358,7 +358,7 @@ User clicks script in tree + clicks "Execute" button
       └─ Extracts: ["pandas==1.5.3", "numpy==1.24.0"]
 
 [500ms] PythonDependencyManager dry-run check
-        └─ uv pip install --dry-run pandas==1.5.3 numpy==1.24.0 --python <path>
+        └─ Pixi resolves pandas==1.5.3 numpy==1.24.0 into managed env
         └─ Output: "Would install: pandas numpy"
         └─ Decision: Needs installation? YES
 ```
@@ -376,7 +376,7 @@ User clicks script in tree + clicks "Execute" button
 │              [Cancel]              │
 └─────────────────────────────────────┘
 
-[~10 sec] uv pip install runs
+[~10 sec] Pixi resolves and installs dependencies
           └─ Downloads pandas (2MB) + numpy (3MB) + dependencies
           └─ Progress reported line-by-line
           └─ "Installed 8 packages"
@@ -483,7 +483,7 @@ Direct API access - no wrapper layers needed.
 ## Running This Demo
 
 1. **Copy script:** Save `wall_analysis_script.py` to your scripts folder
-2. **Load folder:** In CodeExecute, click "Load Folder" → select scripts folder
+2. **Load folder:** In Code Execution panel, click "Load Folder" → select scripts folder
 3. **Run script:** Click script in tree → "Execute" button
 4. **Watch:**
    - Dialog appears for package install (first time only)
@@ -572,19 +572,19 @@ for wall in all_elements:
 
 ## Troubleshooting
 
-**Problem:** Script shows error "ModuleNotFoundError: No module named 'pandas'"  
+**Problem:** Script shows error "ModuleNotFoundError: No module named 'pandas'"
 **Solution:** Check:
 1. PEP 723 block is present (first 50 lines)
 2. Syntax is correct: `dependencies = ["pandas==1.5.3"]`
 3. Wait for install dialog and don't cancel
 
-**Problem:** "Trace panel not showing output"  
+**Problem:** "Trace panel not showing output"
 **Solution:**
 1. Open Trace panel: View menu → "Trace"
 2. Ensure "Start Listener" is ON
 3. Check that `print()` is being called (not other output)
 
-**Problem:** Script runs but no data displayed  
+**Problem:** Script runs but no data displayed
 **Solution:**
 1. Check if project is open
 2. Verify project actually has walls

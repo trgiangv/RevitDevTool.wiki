@@ -1,7 +1,7 @@
 # Example: Logging & Syntax Highlighting
 
-**Demo:** Test log formatting, colors, and structured output  
-**Script:** [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)  
+**Demo:** Test log formatting, colors, and structured output
+**Script:** [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_format_script.py)
 **Time:** 1-2 minutes
 
 ---
@@ -104,16 +104,16 @@ ZeroDivisionError: division by zero
 
 ## Try It Yourself
 
-1. **Load** folder: `source/RevitDevTool.PythonDemo/commands/`
+1. **Load** folder: `Samples/PythonDemo/commands/`
 2. **Execute** `logging_format_script.py`
 3. **Watch** Trace Panel for colored output
 4. **Observe** different log levels and formatting
 
-**Full source:** [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_format_script.py)
+**Full source:** [`logging_format_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_format_script.py)
 
 ---
 
 ## Related Examples
 
-- **Logging performance** → [`logging_batch_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/logging_batch_script.py)
-- **Data analysis** → [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/source/RevitDevTool.PythonDemo/commands/data_analysis_script.py)
+- **Logging performance** → [`logging_batch_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/logging_batch_script.py)
+- **Data analysis** → [`data_analysis_script.py`](https://github.com/trgiangv/RevitDevTool/blob/master/Samples/PythonDemo/commands/data_analysis_script.py)
